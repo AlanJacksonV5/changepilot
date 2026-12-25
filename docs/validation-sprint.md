@@ -27,10 +27,10 @@ The initial segment is independent web designers/developers and studios of one t
 Use the deployed base URL and replace the source for each placement:
 
 ```text
-https://YOUR_DOMAIN/pilot.html?utm_source=hackernews&utm_medium=community&utm_campaign=pilot_2026_12
-https://YOUR_DOMAIN/pilot.html?utm_source=reddit&utm_medium=community&utm_campaign=pilot_2026_12
-https://YOUR_DOMAIN/pilot.html?utm_source=linkedin&utm_medium=outreach&utm_campaign=pilot_2026_12
-https://YOUR_DOMAIN/pilot.html?utm_source=email&utm_medium=outreach&utm_campaign=pilot_2026_12
+https://alanjacksonv5.github.io/changepilot/pilot.html?utm_source=hackernews&utm_medium=community&utm_campaign=pilot_2026_12
+https://alanjacksonv5.github.io/changepilot/pilot.html?utm_source=reddit&utm_medium=community&utm_campaign=pilot_2026_12
+https://alanjacksonv5.github.io/changepilot/pilot.html?utm_source=linkedin&utm_medium=outreach&utm_campaign=pilot_2026_12
+https://alanjacksonv5.github.io/changepilot/pilot.html?utm_source=email&utm_medium=outreach&utm_campaign=pilot_2026_12
 ```
 
 Do not buy a large ad campaign before the page-to-demo and demo-to-pilot flow works. If a small ad test is later approved, use a fixed experiment budget and one segment, and do not count ad clicks as demand proof.
@@ -76,8 +76,9 @@ Every community has its own promotion rules. Do not use vote rings, fake testimo
 
 | Date | Item | Verified state |
 | --- | --- | --- |
-| 2026-12-25 | Demo, pilot page, issue forms, metrics template, Pages workflow | Implemented locally; deployment not yet verified. |
-| 2026-12-25 | GitHub REST API credential | Existing Git credential returned 401; no repository created through it. |
+| 2026-12-25 | Demo, pilot page, issue forms, metrics template, Pages workflow | Implemented and included in the public release. |
+| 2026-12-25 | GitHub repository and Pages | Public repository created at `AlanJacksonV5/changepilot`; Actions deployment succeeded and production browser checks passed. |
+| 2026-12-25 | Release | `v0.1.0` published at https://github.com/AlanJacksonV5/changepilot/releases/tag/v0.1.0 |
 | 2026-12-25 | Payments and private lead endpoint | Not configured; no order or private submission can be claimed. |
 
 Update this table with the exact public URL, post URLs, real interview count, paid orders, and revenue after they are verified.

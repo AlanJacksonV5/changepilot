@@ -4,9 +4,22 @@ import { spawnSync } from "node:child_process";
 const owner = "AlanJacksonV5";
 const repository = "changepilot";
 const branch = "main";
-const token = process.env.GITHUB_TOKEN;
+let token = process.env.GITHUB_TOKEN;
 
-if (!token) throw new Error("GITHUB_TOKEN is required.");
+if (!token) {
+  const credential = spawnSync("git", ["credential", "fill"], {
+    input: "protocol=https\nhost=github.com\n\n",
+    encoding: "utf8",
+  });
+  if (credential.status === 0) {
+    token = credential.stdout
+      .split(/\r?\n/)
+      .find((line) => line.startsWith("password="))
+      ?.slice("password=".length);
+  }
+}
+
+if (!token) throw new Error("Set GITHUB_TOKEN or store a valid GitHub credential in Git.");
 
 async function api(path, options = {}) {
   const response = await fetch(`https://api.github.com${path}`, {

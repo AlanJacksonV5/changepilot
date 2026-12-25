@@ -1,6 +1,6 @@
 # Launch copy
 
-Replace `https://YOUR_DOMAIN` with the verified production URL. Replace the feedback and support contacts before publishing. Do not claim that users have recovered money, saved time, or approved orders until there is documented evidence.
+Verified production URL: `https://alanjacksonv5.github.io/changepilot/pilot.html`. Use UTM parameters for each placement and replace the support contact if a direct email is added. Do not claim that users have recovered money, saved time, or approved orders until there is documented evidence.
 
 ## Positioning
 
@@ -48,7 +48,7 @@ If you handle client requests, could you share:
 - What does your approval process look like?
 - Where does that process break down?
 
-You can try the prototype here: https://YOUR_DOMAIN
+You can try the prototype here: https://alanjacksonv5.github.io/changepilot/pilot.html
 
 It has an editable example and no account requirement. Please don't enter real client names or confidential contract text. Feedback and criticism are welcome; I'm not looking for upvotes. I'll follow each community's self-promotion rules and won't send unsolicited direct messages.
 
@@ -62,7 +62,7 @@ Text:
 
 ChangePilot is a local-first React app for estimating extra client work and generating a change order and client message. I'd value feedback from people who run fixed-price projects, especially on the calculation model and approval workflow. Data stays in local storage, with JSON import/export. No account is needed for the demo.
 
-URL: https://YOUR_DOMAIN
+URL: https://alanjacksonv5.github.io/changepilot/pilot.html
 
 Follow the current Show HN guidelines and avoid asking others to vote or comment.
 
