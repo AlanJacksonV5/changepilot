@@ -257,6 +257,7 @@
 .template-bottom-cta h2 { max-width: 680px; }
 .template-bottom-cta p:not(.pilot-kicker) { max-width: 680px; margin-top: 13px; color: #52635a; font-size: 13.5px; line-height: 1.65; }
 .template-bottom-cta .button { flex: 0 0 auto; min-height: 44px; padding: 10px 17px; }
+.template-bottom-actions { display: flex; gap: 10px; align-items: center; flex: 0 0 auto; }
 
 @media (max-width: 900px) {
   .template-anatomy .template-section-inner,
@@ -291,6 +292,8 @@
   .template-paper pre { padding: 21px 17px 25px; font-size: 11.2px; line-height: 1.68; }
   .template-example dl > div { gap: 16px; font-size: 12px; }
   .template-bottom-cta { padding: 42px 0; }
+  .template-bottom-actions { width: 100%; flex-direction: column; }
+  .template-bottom-actions .button { width: 100%; }
 }
 
 @media print {

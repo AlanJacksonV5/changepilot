@@ -30,6 +30,7 @@ test("change order template can be copied, downloaded, and opened in the app", a
 
   await page.getByRole("link", { name: "Open the free app" }).click();
   await expect(page.getByRole("heading", { name: "Northstar Coffee website" })).toBeVisible();
+  expect(page.url()).toContain("utm_source=template");
   expect(pageErrors).toEqual([]);
 });
 

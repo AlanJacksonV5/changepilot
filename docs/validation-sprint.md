@@ -79,6 +79,7 @@ Every community has its own promotion rules. Do not use vote rings, fake testimo
 | 2026-12-25 | Demo, pilot page, issue forms, metrics template, Pages workflow | Implemented and included in the public release. |
 | 2026-12-25 | GitHub repository and Pages | Public repository created at `AlanJacksonV5/changepilot`; Actions deployment succeeded and production browser checks passed. |
 | 2026-12-25 | Release | `v0.1.0` published at https://github.com/AlanJacksonV5/changepilot/releases/tag/v0.1.0 |
+| 2026-12-25 | SEO acquisition page | Published https://alanjacksonv5.github.io/changepilot/template.html with a copyable/downloadable template, six FAQs, app and pilot paths, and UTM-tagged app links. Production returned HTTP 200; browser checks found no page errors or horizontal overflow at 1440 px and 390 px. |
 | 2026-12-25 | Payments and private lead endpoint | Not configured; no order or private submission can be claimed. |
 
 Update this table with the exact public URL, post URLs, real interview count, paid orders, and revenue after they are verified.

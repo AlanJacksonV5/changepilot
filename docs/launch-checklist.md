@@ -1,14 +1,13 @@
 # Launch and validation checklist
 
-Status date: 2026-12-25. The MVP and local automated checks are built. No public launch, customer interviews, production payment, or revenue has been verified.
+Status date: 2026-12-25. The MVP, pilot page, public repository, and free template are live on GitHub Pages. Automated checks pass. No real customer interview, production payment, paid order, or revenue has been verified.
 
 ## Current blockers
 
-- Hosting account and production domain.
+- Optional custom domain and final name/trademark review.
 - Seller account, payout details, tax setup, and a real checkout/product configuration.
 - Support contact and a reviewed privacy policy and terms.
-- Feedback destination and at least five real problem interviews.
-- Name/domain availability and basic trademark review.
+- At least five real problem interviews and observed real-project use.
 - Production purchase-to-license test.
 
 ## 1. Validate the problem
@@ -50,8 +49,9 @@ Pricing experiment: show `$19` as a one-time founding license only while testing
 
 ## 4. Publish and distribute
 
-- [ ] Deploy `dist/` to the selected static host and verify HTTPS.
-- [ ] Submit the sitemap/search-engine listing only after legal pages and real support details exist.
+- [x] Deploy `dist/` to GitHub Pages and verify HTTPS.
+- [x] Publish a copyable free change order template for search-driven acquisition.
+- [ ] Verify search-engine indexing and webmaster ownership; an IndexNow submission is only a crawl ping, not proof of indexing.
 - [ ] Post one relevant, rule-compliant feedback request in each selected community; do not cross-post identical spam.
 - [ ] Contact only people or businesses with a relevant, public reason to receive a personalized message.
 - [ ] Publish one short workflow article or video showing a real before/after example with fictional data.
