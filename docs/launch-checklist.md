@@ -52,6 +52,7 @@ Pricing experiment: show `$19` as a one-time founding license only while testing
 - [x] Deploy `dist/` to GitHub Pages and verify HTTPS.
 - [x] Publish a copyable free change order template for search-driven acquisition.
 - [ ] Verify search-engine indexing and webmaster ownership; an IndexNow submission is only a crawl ping, not proof of indexing.
+- [x] Submit the template URL to IndexNow and verify the hosted key response; submission returned HTTP 200 on 2026-12-25.
 - [ ] Post one relevant, rule-compliant feedback request in each selected community; do not cross-post identical spam.
 - [ ] Contact only people or businesses with a relevant, public reason to receive a personalized message.
 - [ ] Publish one short workflow article or video showing a real before/after example with fictional data.

@@ -123,3 +123,5 @@ Before publishing a real domain:
 - `docs/launch-checklist.md` covers validation, release, measurement, and payment readiness.
 - `docs/launch-copy.md` contains English outreach and listing drafts.
 - `docs/privacy.md` and `docs/terms.md` are templates requiring legal review before production use.
+
+After deploying sitemap changes, run `npm run seo:indexnow` to notify IndexNow. An HTTP 200 response is only a crawl notification, not proof of indexing or ranking.

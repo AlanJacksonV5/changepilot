@@ -80,6 +80,9 @@ Every community has its own promotion rules. Do not use vote rings, fake testimo
 | 2026-12-25 | GitHub repository and Pages | Public repository created at `AlanJacksonV5/changepilot`; Actions deployment succeeded and production browser checks passed. |
 | 2026-12-25 | Release | `v0.1.0` published at https://github.com/AlanJacksonV5/changepilot/releases/tag/v0.1.0 |
 | 2026-12-25 | SEO acquisition page | Published https://alanjacksonv5.github.io/changepilot/template.html with a copyable/downloadable template, six FAQs, app and pilot paths, and UTM-tagged app links. Production returned HTTP 200; browser checks found no page errors or horizontal overflow at 1440 px and 390 px. |
+| 2026-12-25 | Template funnel production check | Verified the deployed assets from commit `ea3aae3`; both app and pilot CTAs retain `utm_source=template`. At 390 px the document width matched the viewport, all six FAQs were present, and no browser page errors occurred. |
+| 2026-12-25 | Search crawl notification | IndexNow accepted the sitemap's three URLs with HTTP 200 through `npm run seo:indexnow`; the hosted key file previously returned HTTP 200 with matching content. This verifies submission only, not indexing, ranking, traffic, or demand. |
+| 2026-12-25 | Demand inbox check | GitHub Issues API returned zero issues across all states. There are therefore no verified pilot applications, feedback issues, or customer interviews in that channel at this check. |
 | 2026-12-25 | Payments and private lead endpoint | Not configured; no order or private submission can be claimed. |
 
 Update this table with the exact public URL, post URLs, real interview count, paid orders, and revenue after they are verified.

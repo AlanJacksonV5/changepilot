@@ -9,6 +9,7 @@
     "preview": "vite preview --host 0.0.0.0",
     "typecheck": "tsc -b --pretty false",
     "test": "vitest run",
+    "seo:indexnow": "node scripts/submit-indexnow.mjs",
     "test:watch": "vitest",
     "test:e2e": "playwright test"
   },
