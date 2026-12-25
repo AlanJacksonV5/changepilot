@@ -1,0 +1,74 @@
+# Launch and validation checklist
+
+Status date: 2026-12-25. The MVP and local automated checks are built. No public launch, customer interviews, production payment, or revenue has been verified.
+
+## Current blockers
+
+- Hosting account and production domain.
+- Seller account, payout details, tax setup, and a real checkout/product configuration.
+- Support contact and a reviewed privacy policy and terms.
+- Feedback destination and at least five real problem interviews.
+- Name/domain availability and basic trademark review.
+- Production purchase-to-license test.
+
+## 1. Validate the problem
+
+- [ ] Recruit participants from freelance communities, existing networks, and agency directories.
+- [ ] Complete five recent-incident interviews using `interview-guide.md`.
+- [ ] Record pseudonymized evidence in `demand-log.csv`.
+- [ ] Observe at least three users creating a change request without guidance.
+- [ ] Ask three relevant users to test with a sanitized real project.
+- [ ] Identify the dominant segment: designer, developer, copywriter, marketer, studio owner, or another group.
+- [ ] Do not add integrations before repeated evidence identifies the most costly workflow.
+
+Gate: a broader launch is justified when several users have a recent painful incident and at least three complete the real workflow independently. Interviews alone do not prove willingness to pay.
+
+## 2. Prepare the commercial release
+
+- [ ] Choose one narrow segment and one primary promise.
+- [ ] Test a concrete offer with pilot users; keep the displayed price consistent with checkout.
+- [ ] Configure Lemon Squeezy store/product/variant IDs and checkout URL.
+- [ ] Verify wrong-product license rejection and a genuine successful activation.
+- [ ] Test payment success, refund, expired license, disabled license, and duplicate activation according to the provider's behavior.
+- [ ] Add a server-side entitlement/webhook service if recurring revenue or stronger license enforcement requires it.
+- [ ] Replace all legal and contact placeholders and obtain professional review where needed.
+- [ ] Confirm seller identity, payout, invoice, sales-tax/VAT, refund, and consumer-law obligations.
+
+Pricing experiment: show `$19` as a one-time founding license only while testing that offer. Compare actual paid conversion and refund/support burden, not compliments. Do not infer a market price from ScopeClause's subscription plans or any third-party directory.
+
+## 3. Harden the production build
+
+- [ ] Set every production `VITE_` variable and rebuild.
+- [ ] Run unit, type, E2E, production build, and dependency audit checks.
+- [ ] Open the production URL in Chrome, Edge, Firefox, and Safari or BrowserStack.
+- [ ] Test 390 px, 768 px, 1280 px, and 1440 px layouts.
+- [ ] Print a multipage order and inspect page breaks, colors, margins, and headers/footers.
+- [ ] Test copy fallback, JSON export/import, malformed backups, free-project limits, and browser storage disabled/full.
+- [ ] Verify no client text is sent to analytics and no secret exists in the JavaScript bundle.
+- [ ] Add a real OG image absolute URL after assigning the production domain and validate social previews.
+- [ ] Run an accessibility audit and keyboard-only pass.
+
+## 4. Publish and distribute
+
+- [ ] Deploy `dist/` to the selected static host and verify HTTPS.
+- [ ] Submit the sitemap/search-engine listing only after legal pages and real support details exist.
+- [ ] Post one relevant, rule-compliant feedback request in each selected community; do not cross-post identical spam.
+- [ ] Contact only people or businesses with a relevant, public reason to receive a personalized message.
+- [ ] Publish one short workflow article or video showing a real before/after example with fictional data.
+- [ ] Respond publicly to questions and record objections in the demand log.
+- [ ] Avoid fake accounts, upvote rings, paid undisclosed reviews, mass email, and misleading revenue claims.
+
+## 5. Measure and decide
+
+Use UTM parameters on different posts and the checkout link. Plausible events currently include `project_created`, `upgrade_paywall_opened`, and `change_order_printed`; configure goals if using Plausible. Event data is aggregate and can be blocked, so do not treat it as a complete funnel.
+
+Review weekly:
+
+- Qualified recent incidents and participant segment.
+- Prototype-to-real-project pilot conversion.
+- Visitor-to-project activation, where measurable.
+- Checkout clicks, completed orders, refunds, and activation errors.
+- Support topics, backup failures, and lost-data reports.
+- Time saved or unpaid scope recovered as self-reported evidence, clearly labeled.
+
+Decision after the first 20 qualified interviews or 30 days of targeted distribution, whichever comes first: continue with the same niche, change the workflow, change the segment/offer, or stop. Do not optimize social signups while paid conversion remains untested.

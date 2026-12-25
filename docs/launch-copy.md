@@ -1,0 +1,116 @@
+# Launch copy
+
+Replace `https://YOUR_DOMAIN` with the verified production URL. Replace the feedback and support contacts before publishing. Do not claim that users have recovered money, saved time, or approved orders until there is documented evidence.
+
+## Positioning
+
+For freelancers and small studios handling extra client requests, ChangePilot turns the request into a priced change order, revised timeline, and clear client message. It runs in the browser and keeps project data in the user's browser unless license, analytics, or feedback services are explicitly used.
+
+Primary audience: independent web designers, developers, marketers, and small studios already billing hourly or quoting fixed-price projects.
+
+## Product Hunt draft
+
+Name: ChangePilot
+
+Tagline options:
+
+1. Turn extra client requests into clear change orders
+2. Price scope changes and protect your delivery date
+3. From client request to approved change order
+
+Description:
+
+ChangePilot helps freelancers and small studios respond to "can we just add one thing?" with a clear price and timeline impact. Add requests, set hours and rates, and generate a change-order document plus a client-ready message in English. Track drafts, sent requests, and approvals without jumping between a calculator, docs, and chat.
+
+Your workspace is saved in your browser, with JSON backup for moving between devices. The free plan supports one client project with unlimited requests. Pro adds unlimited projects, custom payment terms, and clean PDF exports.
+
+First comment:
+
+Hi Product Hunt, I built ChangePilot after hearing how often small scope additions turn into unpaid hours and deadline pressure. I wanted a focused tool for the moment after a client asks for more work, not another full suite for proposals, invoices, and contracts.
+
+I'd especially love feedback from freelancers who handle several change requests each month. Try the example project, edit it with your own sanitized workflow, and tell me where the estimate or approval process breaks. Browser storage means you can test without creating an account. JSON backup is available in the sidebar.
+
+The current Pro offer is an experiment while I validate the product. I'm also doing user interviews, so please use the feedback link if you're open to a short call.
+
+## Reddit / community feedback post
+
+Title: I built a browser tool for pricing client scope changes; looking for honest workflow feedback
+
+Body:
+
+I'm testing a small tool that turns extra client requests into an additional fee, revised delivery date, change-order PDF, and client message. It also tracks whether each request is draft, sent, or approved.
+
+The problem I'm trying to understand is the "small request" that never gets written into a formal change order. I'm not sure a separate tool is better than a spreadsheet or an existing proposal/invoice stack, and I'd like to compare workflows.
+
+If you handle client requests, could you share:
+
+- How do you calculate the cost and delay today?
+- What does your approval process look like?
+- Where does that process break down?
+
+You can try the prototype here: https://YOUR_DOMAIN
+
+It has an editable example and no account requirement. Please don't enter real client names or confidential contract text. Feedback and criticism are welcome; I'm not looking for upvotes. I'll follow each community's self-promotion rules and won't send unsolicited direct messages.
+
+Before posting, check the current rules and karma/account requirements of the specific subreddit or forum. Some communities ban product links or require a dedicated feedback thread. If so, contribute to the discussion or use the permitted thread instead.
+
+## Hacker News / Show HN draft
+
+Title: Show HN: ChangePilot – Price client change requests and generate change orders
+
+Text:
+
+ChangePilot is a local-first React app for estimating extra client work and generating a change order and client message. I'd value feedback from people who run fixed-price projects, especially on the calculation model and approval workflow. Data stays in local storage, with JSON import/export. No account is needed for the demo.
+
+URL: https://YOUR_DOMAIN
+
+Follow the current Show HN guidelines and avoid asking others to vote or comment.
+
+## Personalized outreach email
+
+Subject: Your process for extra client requests
+
+Hi [First name],
+
+I saw your [specific public project/post/agency page] and noticed you work on [relevant type of project]. I'm researching how [role] handle requests that fall outside the original scope.
+
+I'm not sending a generic sales pitch. I'd like 20 minutes to ask about your current estimation and approval process, especially the last time a client asked for an additional feature or revision. I can keep the notes pseudonymized.
+
+If it's useful, I can also show you the small prototype I'm building, but the main thing I want to learn is how your process works today.
+
+Would a short call next [two specific day options] be possible?
+
+Best,
+[Name]
+[Verified sender identity and business contact]
+
+Only send to recipients with a legitimate basis for contact, personalize the reason, include the required sender details and opt-out where applicable, and honor opt-outs immediately. Do not buy scraped lists or send bulk identical email.
+
+## Short follow-up after a pilot
+
+Hi [First name],
+
+Thanks for testing ChangePilot with [sanitized project]. Where did the generated estimate or client message require the most editing?
+
+If you're open to using it on one real change request, I can help you import a backup and check the PDF before you send it. If it doesn't fit your current stack, a one-line reason would still be useful.
+
+Best,
+[Name]
+
+## Objection responses
+
+### "I already use a spreadsheet."
+
+That may be enough. The main thing ChangePilot would add is the connected document and client message from the same request data. If your spreadsheet already handles that quickly, switching probably isn't worthwhile.
+
+### "I need contracts and e-signature."
+
+ChangePilot currently produces a change-order document with an approval block; it does not provide legally binding e-signature or contract management. Keep your existing contract process and use this only for the estimate/change documentation step.
+
+### "My clients won't approve extra fees."
+
+That's exactly the workflow to investigate. The tool can make the cost and timeline explicit, but it cannot guarantee that a client accepts the request or that the wording is enforceable under your contract.
+
+### "I don't want client data in the cloud."
+
+Workspace data stays in this browser by default. License activation and optional analytics/feedback services have their own data flows, and JSON backups should be protected. There is no built-in cloud sync yet.

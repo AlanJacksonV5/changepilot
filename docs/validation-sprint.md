@@ -1,0 +1,83 @@
+# Paid validation sprint
+
+Started: 2026-12-25. This is a four-week experiment for ChangePilot, not a claim that demand has been validated.
+
+## Objective
+
+Answer two questions with observed behavior:
+
+1. Do a specific group of freelancers use ChangePilot for a real scope-change workflow?
+2. Does at least one concrete offer produce completed payments without misleading scarcity or pressure?
+
+The initial segment is independent web designers/developers and studios of one to four people who handle fixed-price or partially fixed-price client projects.
+
+## Flow
+
+1. A targeted post, community answer, or personalized message links to `/pilot.html` with UTM source/medium/campaign parameters.
+2. The visitor tries the interactive demo without creating an account.
+3. Feedback and pilot applications go through structured GitHub issue forms unless a private form endpoint is configured.
+4. The operator reviews the recent-incident answer and schedules a 20-minute interview.
+5. The participant tests with a sanitized real project and, where possible, sends the resulting document to a real client.
+6. The operator offers the configured `$19` one-time founding license through real checkout. No payment is collected by the application form.
+7. After purchase, the operator checks activation, refund risk, support burden, and whether the user creates or sends another change order.
+8. Weekly aggregate metrics determine whether to continue, narrow the segment, change the offer, or stop.
+
+## Campaign links
+
+Use the deployed base URL and replace the source for each placement:
+
+```text
+https://YOUR_DOMAIN/pilot.html?utm_source=hackernews&utm_medium=community&utm_campaign=pilot_2026_12
+https://YOUR_DOMAIN/pilot.html?utm_source=reddit&utm_medium=community&utm_campaign=pilot_2026_12
+https://YOUR_DOMAIN/pilot.html?utm_source=linkedin&utm_medium=outreach&utm_campaign=pilot_2026_12
+https://YOUR_DOMAIN/pilot.html?utm_source=email&utm_medium=outreach&utm_campaign=pilot_2026_12
+```
+
+Do not buy a large ad campaign before the page-to-demo and demo-to-pilot flow works. If a small ad test is later approved, use a fixed experiment budget and one segment, and do not count ad clicks as demand proof.
+
+## Qualitative gates
+
+These are practical decision thresholds for a small qualitative sprint, not statistically significant market estimates.
+
+- Problem signal: at least five of ten interviewed people describe a specific recent request and its time, fee, approval, or schedule consequence.
+- Usability signal: at least three of five observed users complete the main flow without instructions and do not encounter a data-loss concern.
+- Real-use signal: at least three participants test with a sanitized real project; sending to a client is stronger evidence than editing the example.
+- Payment signal: multiple unrelated customers complete checkout at the same offer. One purchase is anecdotal.
+- Retention signal: purchasers create or send a second change order without a reminder.
+
+Do not proceed to integrations, mobile apps, or accounts unless repeated real use identifies a specific blocking requirement.
+
+## Weekly metrics
+
+Record aggregate values in `docs/pilot-metrics.csv`. GitHub issues provide application counts; traffic events require a configured privacy-friendly analytics service. If analytics is unavailable, mark traffic as unknown instead of inventing it.
+
+| Stage | Evidence |
+| --- | --- |
+| Reach | UTM-identified sessions or referrer data |
+| Demo | `pilot_demo_clicked`, `project_created`, or direct app usage |
+| Feedback | Feedback issues and support messages |
+| Pilot application | Completed `pilot-interest` issues or private form submissions |
+| Real project test | Interview notes and participant-confirmed test |
+| Checkout intent | `pilot_checkout_clicked` or checkout-provider sessions |
+| Payment | Lemon Squeezy orders, not clicks or verbal intent |
+| Value | Repeat change orders, lower handling time, or faster written approval |
+| Risk | Refunds, activation failures, lost backups, privacy complaints |
+
+## Channel cadence
+
+- Week 1: five interviews, three usability tests, and one rule-compliant feedback post in a relevant community.
+- Week 2: personalized outreach to a small number of specifically relevant freelancers; follow up once and respect opt-outs.
+- Week 3: offer guided real-project tests and publish one concrete workflow example with fictional data.
+- Week 4: review paid conversion, objections, refunds, and repeat use; decide the next experiment.
+
+Every community has its own promotion rules. Do not use vote rings, fake testimonials, scraped email lists, identical cross-posts, or unsolicited direct messages.
+
+## Execution log
+
+| Date | Item | Verified state |
+| --- | --- | --- |
+| 2026-12-25 | Demo, pilot page, issue forms, metrics template, Pages workflow | Implemented locally; deployment not yet verified. |
+| 2026-12-25 | GitHub REST API credential | Existing Git credential returned 401; no repository created through it. |
+| 2026-12-25 | Payments and private lead endpoint | Not configured; no order or private submission can be claimed. |
+
+Update this table with the exact public URL, post URLs, real interview count, paid orders, and revenue after they are verified.

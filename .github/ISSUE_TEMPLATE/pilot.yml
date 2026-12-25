@@ -1,0 +1,92 @@
+name: Paid pilot application
+description: Apply to test ChangePilot on a real client workflow. Do not include confidential client data.
+title: "[Pilot] "
+labels: ["pilot-interest"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for applying. This issue is public: use a pseudonym and never include real client names, private contract text, email addresses, license keys, or payment details. The GitHub account submitting the issue is the initial contact channel.
+  - type: dropdown
+    id: role
+    attributes:
+      label: Your role
+      options:
+        - Freelance designer
+        - Freelance developer
+        - Copywriter or marketer
+        - Studio owner or producer
+        - Other client-service role
+    validations:
+      required: true
+  - type: input
+    id: projects
+    attributes:
+      label: Typical projects
+      description: For example, fixed-price Shopify builds, brand identity projects, or ongoing SEO work.
+      placeholder: Fixed-price marketing websites for small businesses
+    validations:
+      required: true
+  - type: textarea
+    id: recent-request
+    attributes:
+      label: Describe one recent extra client request
+      description: Explain what was requested, how you priced it, the schedule impact, and whether it was approved before work started. Use fictional labels such as Client A.
+      placeholder: Client A asked for three extra landing pages. I estimated...
+    validations:
+      required: true
+  - type: textarea
+    id: current-workflow
+    attributes:
+      label: How do you handle this today?
+      description: Name the tools and the most time-consuming or unclear step.
+    validations:
+      required: true
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often do extra requests become billable changes?
+      options:
+        - Several times per week
+        - A few times per month
+        - About once per month
+        - A few times per quarter
+        - Rarely
+    validations:
+      required: true
+  - type: dropdown
+    id: price-intent
+    attributes:
+      label: "If the workflow fits, would you pay $19 for a one-time founding license?"
+      options:
+        - Yes, after validating it on a real request
+        - Yes, if it covers my projects and terms
+        - No at this price
+        - Not sure yet
+    validations:
+      required: true
+  - type: dropdown
+    id: real-test
+    attributes:
+      label: Are you willing to test with one sanitized real project?
+      options:
+        - Yes, this week
+        - Yes, within two weeks
+        - Only with the example for now
+        - No
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where did you hear about ChangePilot?
+      placeholder: Hacker News, Reddit, a friend, search, etc.
+    validations:
+      required: false
+  - type: checkboxes
+    id: public-consent
+    attributes:
+      label: Before submitting
+      options:
+        - label: I understand this issue is public and contains no confidential or personal client information.
+          required: true

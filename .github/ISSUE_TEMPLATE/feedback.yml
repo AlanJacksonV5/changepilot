@@ -1,0 +1,41 @@
+name: Feedback or bug report
+description: Share workflow feedback or report a reproducible problem without client data.
+title: "[Feedback] "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include real client names, contract text, email addresses, license keys, or payment details. Attach screenshots only after removing sensitive information.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Feedback type
+      options:
+        - Workflow feedback
+        - Bug report
+        - Feature request
+        - Pricing or purchase feedback
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: What were you trying to do?
+      description: Describe the project workflow and the expected result.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+      description: For a bug, include repeatable steps, browser/device size, and any visible error.
+    validations:
+      required: true
+  - type: textarea
+    id: alternative
+    attributes:
+      label: What do you use today instead?
+      description: Optional, but especially useful for workflow feedback.
+    validations:
+      required: false
