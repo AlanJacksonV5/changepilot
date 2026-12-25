@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alanjacksonv5.github.io/changepilot/sitemap.xml
