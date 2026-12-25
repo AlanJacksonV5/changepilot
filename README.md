@@ -96,11 +96,11 @@ npm run build
 
 Publish the generated `dist/` directory to any static host. `public/_headers` contains basic security headers for compatible hosts such as Netlify and Cloudflare Pages; `vercel.json` provides equivalent headers for Vercel. Configure the production environment variables in the host before building.
 
-The first public release is live at [ChangePilot](https://alanjacksonv5.github.io/changepilot/) and [Pilot recruitment](https://alanjacksonv5.github.io/changepilot/pilot.html). `scripts/github-api-push.mjs` can update the GitHub branch through the Git Database API when local Git transport is unavailable. It reads `GITHUB_TOKEN` or an existing GitHub credential from Git and uploads only non-ignored workspace files. Inspect the script before running it; it is specific to `AlanJacksonV5/changepilot`.
+The first public release is live at [ChangePilot](https://alanjacksonv5.github.io/changepilot/), [Pilot recruitment](https://alanjacksonv5.github.io/changepilot/pilot.html), and the [free change order template](https://alanjacksonv5.github.io/changepilot/template.html). `scripts/github-api-push.mjs` can update the GitHub branch through the Git Database API when local Git transport is unavailable. It reads `GITHUB_TOKEN` or an existing GitHub credential from Git and uploads only non-ignored workspace files. Inspect the script before running it; it is specific to `AlanJacksonV5/changepilot`.
 
 Before publishing a real domain:
 
-- Update the absolute Open Graph image URLs in `index.html` and `pilot.html` if the production domain or repository path changes.
+- Update the absolute Open Graph image URLs in `index.html`, `pilot.html`, and `template.html` if the production domain or repository path changes.
 - Set a real support/privacy contact and review `docs/privacy.md` and `docs/terms.md`.
 - Check the ChangePilot name, domain, trademarks, app-store/search availability, and duplicate products in the target markets.
 - Test production checkout, license activation, PDF output, backup restore, and mobile layouts.

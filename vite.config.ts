@@ -9,6 +9,7 @@ export default defineConfig({
       input: {
         main: "index.html",
         pilot: "pilot.html",
+        template: "template.html",
       },
     },
   },

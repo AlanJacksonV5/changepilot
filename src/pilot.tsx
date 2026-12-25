@@ -39,6 +39,7 @@ function PilotPage() {
           <span>ChangePilot</span>
         </a>
         <nav className="pilot-nav" aria-label="Main navigation">
+          <a href="./template.html">Free template</a>
           <a href="#workflow">How it works</a>
           <a className="button button-small button-secondary" href="./">
             Open demo <ArrowRight size={15} />
@@ -189,6 +190,7 @@ function PilotPage() {
       <footer className="pilot-footer">
         <span>ChangePilot - Clear scope. Clear agreements.</span>
         <div>
+          <a href="./template.html">Free template</a>
           <a href="./">Open app</a>
           {feedbackUrl && (
             <a href={feedbackUrl} target="_blank" rel="noreferrer">
