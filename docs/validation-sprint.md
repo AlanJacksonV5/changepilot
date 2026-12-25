@@ -86,5 +86,6 @@ Every community has its own promotion rules. Do not use vote rings, fake testimo
 | 2026-12-25 | Payments and private lead endpoint | Not configured; no order or private submission can be claimed. |
 | 2026-12-25 | Production deployment for commit `fe2d98c` | GitHub Pages Actions run `51753599910` completed successfully. This verifies deployment only, not demand or payments. |
 | 2026-12-25 | Payment provider review | Lemon Squeezy is closed to new sign-ups and ends transaction processing on 2027-03-31. Stripe Managed Payments and Paddle require entity, geography, product, payout, and account review; no provider has been approved or connected for this project. See `payments.md`. |
+| 2026-12-25 | Public demand collection expansion | Retrieved full Hacker News comments through the official Algolia item API and added HN-004 through HN-006 with source URLs and limitations. These are desk-research evidence only; interviews, real pilot projects, paid orders, and revenue remain zero. |
 
 Update this table with the exact public URL, post URLs, real interview count, paid orders, and revenue after they are verified.

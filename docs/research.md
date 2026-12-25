@@ -15,13 +15,33 @@ No competitor's traffic, revenue, conversion rate, or user count has been verifi
 
 ## Public anecdotes collected
 
-Three Hacker News comments were logged in `demand-log.csv` as `public_comment_secondary`:
+Six Hacker News comments were logged in `demand-log.csv` as `public_comment_secondary`:
 
 - A [2024 comment about small freelance changes](https://news.ycombinator.com/item?id=39676653) described estimation, contracting, billing, tax, and revision overhead beyond the quoted work hours.
 - A [2026 discussion of fixed-price consulting](https://news.ycombinator.com/item?id=46500935) recommended explicit scope, schedule, and change-order processes.
 - A [2022 security-consulting comment](https://news.ycombinator.com/item?id=32608965) described hourly billing, upfront rates, and change orders when work exceeds the estimate.
+- A [contractor's 2022 anecdote](https://news.ycombinator.com/item?id=33847838) described a client requesting a payment-provider replacement, disputing extra labor, and pressuring the contractor after the original payment scope was complete.
+- A [2022 comment about small local clients](https://news.ycombinator.com/item?id=29923410) described making extra work and its invoice value visible so unbilled effort would not disappear.
+- A [2015 freelance workflow comment](https://news.ycombinator.com/item?id=8941362) described treating milestones as small projects with assessment, estimates, change orders, and client buy-off.
 
 These are self-selected, mostly software-related public comments. They show possible workflow context and existing behavior, but not recent representative incidents, tool satisfaction, switching costs, or willingness to pay. They must not be counted as customer interviews.
+
+### Public collection rules
+
+Publicly visible does not mean unrestricted collection or consent to contact. Review each site's current terms, API rules, robots requirements, copyright rules, and applicable privacy laws before collection; this is an operating rule, not legal advice.
+
+| Source | Acceptable small-scale approach | Boundary |
+| --- | --- | --- |
+| Hacker News | Public search and item APIs, followed by manual review of the full comment and context. | Do not store usernames or contact details in the public demand log, manipulate discussions, or use comments as interview consent. |
+| Reddit | Official API or manually reviewed public threads where current terms permit. | No bulk scraping, mass chats, vote manipulation, or promotion that violates subreddit rules. |
+| Indie Hackers, Product Hunt, and niche forums | Manual reading of public discussions and rule-compliant participation. | Do not bypass access controls, copy member directories, or post identical promotional messages. |
+| Freelance marketplaces | Public job-post wording for problem research only where the marketplace terms allow it. | No bidder scraping, purchased contact data, or off-platform solicitation that violates marketplace rules. |
+| G2, Capterra, app stores, and competitor communities | Manually selected public reviews or official feeds to identify recurring workflow complaints. | No bulk review scraping, reviewer re-identification, or treating competitor reviews as demand for ChangePilot. |
+| LinkedIn, Facebook, Discord, Slack, and private groups | Only with required group/admin permission and a lawful, permitted collection method. | No member export, unsolicited bulk direct messages, or collection of private messages and client data. |
+
+Useful search phrases include `"change order" client`, `"scope creep" freelancer`, `"extra work" invoice client`, and `"out of scope" agency`. Prefer a specific first-person incident with a date, requested change, workaround, time or fee consequence, and approval outcome. Search-result summaries and vendor blog posts are leads for verification, not user evidence.
+
+Store only the public URL, approximate date, segment, a short quote, the observed workflow, and limitations. Do not record names, usernames, email addresses, private client identities, or confidential SOW text. A public comment is `public_post_not_contacted`, not an interview or permission to email. Any later outreach must be individually relevant, permitted by the platform and applicable law, limited to one follow-up, and stopped immediately on opt-out. Never buy contact lists or send identical bulk messages.
 
 ## Problem hypothesis
 
