@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { activateLicense } from "./license";
+import { activateLicense, isLicenseActivationConfigured } from "./license";
 
 const productEnv = {
   VITE_LEMONSQUEEZY_STORE_ID: "100",
@@ -29,6 +29,15 @@ afterEach(() => {
 });
 
 describe("license activation", () => {
+  it("exposes activation availability only when all product IDs are configured", () => {
+    Object.entries(productEnv).forEach(([key, value]) => vi.stubEnv(key, value));
+
+    expect(isLicenseActivationConfigured()).toBe(true);
+
+    vi.stubEnv("VITE_LEMONSQUEEZY_VARIANT_ID", "");
+    expect(isLicenseActivationConfigured()).toBe(false);
+  });
+
   it("rejects activation before requesting when product IDs are missing", async () => {
     vi.stubEnv("VITE_LEMONSQUEEZY_STORE_ID", "");
     vi.stubEnv("VITE_LEMONSQUEEZY_PRODUCT_ID", "");

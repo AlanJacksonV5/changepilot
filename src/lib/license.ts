@@ -18,12 +18,21 @@ interface ProductIds {
 const PRODUCT_CONFIGURATION_ERROR =
   "License activation is not configured for this store. Add the Lemon Squeezy store, product, and variant IDs.";
 
-function configuredProduct(): ProductIds {
-  const product = {
+function readProductIds(): ProductIds {
+  return {
     storeId: (import.meta.env.VITE_LEMONSQUEEZY_STORE_ID || "").trim(),
     productId: (import.meta.env.VITE_LEMONSQUEEZY_PRODUCT_ID || "").trim(),
     variantId: (import.meta.env.VITE_LEMONSQUEEZY_VARIANT_ID || "").trim(),
   };
+}
+
+export function isLicenseActivationConfigured(): boolean {
+  const product = readProductIds();
+  return Boolean(product.storeId && product.productId && product.variantId);
+}
+
+function configuredProduct(): ProductIds {
+  const product = readProductIds();
 
   if (!product.storeId || !product.productId || !product.variantId) {
     throw new Error(PRODUCT_CONFIGURATION_ERROR);

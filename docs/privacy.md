@@ -14,7 +14,7 @@ Projects, client names, request details, rates, dates, statuses, and Pro state a
 
 ## License activation
 
-If you activate Pro, the app sends your license key, instance name, and related request metadata to the configured license provider, currently Lemon Squeezy, so it can validate and activate the license. The provider may process technical data such as IP address and request logs under its own privacy terms. Purchase and billing information is handled by the checkout provider; ChangePilot does not ask for or store your full payment-card number.
+If legacy Lemon Squeezy activation is explicitly configured, the app sends your license key, instance name, and related request metadata to Lemon Squeezy so it can validate and activate the license. If a new provider and entitlement service are connected, the exact license, activation, order, and support data flows must be listed here before launch. The provider may process technical data such as IP address and request logs under its own privacy terms. Purchase and billing information is handled by the checkout provider; ChangePilot must not ask for or store full payment-card numbers.
 
 ## Analytics
 

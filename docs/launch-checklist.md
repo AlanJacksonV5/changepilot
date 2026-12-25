@@ -5,10 +5,11 @@ Status date: 2026-12-25. The MVP, pilot page, public repository, and free templa
 ## Current blockers
 
 - Optional custom domain and final name/trademark review.
-- Seller account, payout details, tax setup, and a real checkout/product configuration.
+- Confirmation of the seller's legal entity and country, plus a payment provider that accepts that entity and payout profile.
+- Real checkout, signed-webhook fulfillment, and refund/revocation testing.
 - Support contact and a reviewed privacy policy and terms.
 - At least five real problem interviews and observed real-project use.
-- Production purchase-to-license test.
+- Production purchase-to-entitlement test and reconciliation against provider orders.
 
 ## 1. Validate the problem
 
@@ -26,14 +27,17 @@ Gate: a broader launch is justified when several users have a recent painful inc
 
 - [ ] Choose one narrow segment and one primary promise.
 - [ ] Test a concrete offer with pilot users; keep the displayed price consistent with checkout.
-- [ ] Configure Lemon Squeezy store/product/variant IDs and checkout URL.
-- [ ] Verify wrong-product license rejection and a genuine successful activation.
-- [ ] Test payment success, refund, expired license, disabled license, and duplicate activation according to the provider's behavior.
-- [ ] Add a server-side entitlement/webhook service if recurring revenue or stronger license enforcement requires it.
+- [ ] Use `payments.md` to select a provider eligible for the seller entity, country, payout account, product, and target customers.
+- [ ] Configure the real product, price, checkout, success/cancel URLs, and signed webhook endpoint.
+- [ ] Verify webhook signatures and event freshness; map only trusted product and price IDs to the offer.
+- [ ] Store provider event and order IDs with idempotent processing so retries cannot issue duplicate entitlements.
+- [ ] Test successful payment, pending/failed payment, duplicate webhook, refund, dispute, revocation, and order lookup/reconciliation.
+- [ ] Deliver a durable entitlement or license and define restore, device, support, and revocation behavior.
+- [ ] Keep webhook secrets and provider API keys server-side; never expose them through `VITE_` variables.
 - [ ] Replace all legal and contact placeholders and obtain professional review where needed.
 - [ ] Confirm seller identity, payout, invoice, sales-tax/VAT, refund, and consumer-law obligations.
 
-Pricing experiment: show `$19` as a one-time founding license only while testing that offer. Compare actual paid conversion and refund/support burden, not compliments. Do not infer a market price from ScopeClause's subscription plans or any third-party directory.
+Pricing experiment: the displayed `$19` one-time founding offer is only a hypothesis until checkout and fulfillment are live. Use the same total price, taxes, billing terms, refund policy, and license terms in the app and at checkout. Compare actual paid conversion and refund/support burden, not compliments. Do not infer a market price from ScopeClause's subscription plans or any third-party directory.
 
 ## 3. Harden the production build
 
@@ -68,7 +72,7 @@ Review weekly:
 - Qualified recent incidents and participant segment.
 - Prototype-to-real-project pilot conversion.
 - Visitor-to-project activation, where measurable.
-- Checkout clicks, completed orders, refunds, and activation errors.
+- Checkout clicks, completed orders, webhook failures, fulfillment errors, refunds, disputes, and revocations.
 - Support topics, backup failures, and lost-data reports.
 - Time saved or unpaid scope recovered as self-reported evidence, clearly labeled.
 

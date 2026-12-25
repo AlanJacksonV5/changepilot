@@ -6,7 +6,7 @@ import {
   LockKeyhole,
   Sparkles,
 } from "lucide-react";
-import { activateLicense } from "../lib/license";
+import { activateLicense, isLicenseActivationConfigured } from "../lib/license";
 import { Modal } from "./Modal";
 
 interface UpgradeDialogProps {
@@ -26,6 +26,7 @@ export function UpgradeDialog({
   const [error, setError] = useState("");
   const checkoutUrl = import.meta.env.VITE_PRO_CHECKOUT_URL as string | undefined;
   const price = (import.meta.env.VITE_PRO_PRICE as string | undefined) || "$19";
+  const licenseActivationConfigured = isLicenseActivationConfigured();
 
   const activate = async (event: FormEvent) => {
     event.preventDefault();
@@ -80,21 +81,32 @@ export function UpgradeDialog({
           <div className="checkout-pending">
             <LockKeyhole size={17} />
             <p>
-              Online checkout is not connected in this preview. You can still
-              activate a purchased license below.
+              Online checkout is not connected yet. Apply for a paid pilot and
+              we will confirm the scope, price, and setup before payment.
             </p>
           </div>
         )}
 
-        <button
-          type="button"
-          className="text-button license-toggle"
-          onClick={() => setShowLicense((visible) => !visible)}
-        >
-          <KeyRound size={15} /> Already have a license key?
-        </button>
+        {!checkoutUrl && (
+          <a
+            className="button button-secondary button-full"
+            href="./pilot.html?utm_source=app&utm_medium=paywall&utm_campaign=paid_pilot"
+          >
+            Apply for a paid pilot <ArrowUpRight size={17} />
+          </a>
+        )}
 
-        {showLicense && (
+        {licenseActivationConfigured && (
+          <button
+            type="button"
+            className="text-button license-toggle"
+            onClick={() => setShowLicense((visible) => !visible)}
+          >
+            <KeyRound size={15} /> Already have a license key?
+          </button>
+        )}
+
+        {licenseActivationConfigured && showLicense && (
           <form className="license-form" onSubmit={activate}>
             <label className="field">
               <span>License key</span>

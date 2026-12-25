@@ -93,7 +93,13 @@ test("project, request, paywall, pro and message workflow", async ({ page, conte
   await expect(page.getByRole("button", { name: "Extra copy", exact: true })).toHaveCount(0);
 
   await page.locator(".sidebar-section-heading").getByRole("button", { name: "New project" }).click();
-  await expect(page.getByRole("dialog")).toContainText("Online checkout is not connected");
+  const upgradeDialog = page.getByRole("dialog");
+  await expect(upgradeDialog).toContainText("Online checkout is not connected");
+  await expect(upgradeDialog.getByRole("link", { name: "Apply for a paid pilot" })).toHaveAttribute(
+    "href",
+    "./pilot.html?utm_source=app&utm_medium=paywall&utm_campaign=paid_pilot",
+  );
+  await expect(upgradeDialog.getByRole("button", { name: "Already have a license key?" })).toHaveCount(0);
   await page.getByRole("button", { name: /Enable Pro preview/ }).click();
   await expect(page.getByText("Pro workspace", { exact: true })).toBeVisible();
 

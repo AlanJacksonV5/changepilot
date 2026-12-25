@@ -2,7 +2,7 @@
 
 ChangePilot is an English-language browser app for freelancers and small studios. It turns extra client requests into a priced change order, a timeline update, and a client-ready message.
 
-This repository is a working MVP, not a launched business. There are currently no real customer interviews, paid orders, hosted deployment, or configured production payments recorded here.
+This repository contains a deployed MVP and paid-validation experiment, not a validated business. The app, pilot page, and free template are live, but no real customer interviews, paid orders, or revenue have been verified. Production payments are not configured.
 
 ## What works
 
@@ -14,7 +14,7 @@ This repository is a working MVP, not a launched business. There are currently n
 - Draft, sent, approved, and declined request statuses.
 - Browser autosave and JSON backup download/import.
 - Free plan: one non-example project. Pro: unlimited projects, custom payment terms, and no ChangePilot footer in the printed document.
-- Lemon Squeezy license activation with store/product/variant binding.
+- Optional legacy Lemon Squeezy license activation for existing stores; not for new store sign-ups.
 - Optional Plausible analytics and feedback URL.
 - Responsive desktop/mobile layouts and keyboard-accessible dialogs.
 
@@ -53,12 +53,12 @@ Copy `.env.example` to `.env.local` for local configuration. Only `VITE_` variab
 
 | Variable | Purpose |
 | --- | --- |
-| `VITE_PRO_CHECKOUT_URL` | Lemon Squeezy checkout or Stripe Payment Link. Blank shows that checkout is not connected. |
+| `VITE_PRO_CHECKOUT_URL` | Approved hosted checkout URL from the selected payment provider. Blank shows that checkout is not connected. |
 | `VITE_PRO_PRICE` | Price displayed in the upgrade dialog, for example `$19`. Keep it consistent with checkout. |
-| `VITE_LICENSE_API_URL` | License API base. Defaults to `https://api.lemonsqueezy.com/v1/licenses`. |
-| `VITE_LEMONSQUEEZY_STORE_ID` | Required with the product and variant IDs for activation. |
-| `VITE_LEMONSQUEEZY_PRODUCT_ID` | Expected Lemon Squeezy product ID. |
-| `VITE_LEMONSQUEEZY_VARIANT_ID` | Expected Lemon Squeezy variant ID. |
+| `VITE_LICENSE_API_URL` | Legacy Lemon Squeezy license API base. |
+| `VITE_LEMONSQUEEZY_STORE_ID` | Legacy only: expected store ID. |
+| `VITE_LEMONSQUEEZY_PRODUCT_ID` | Legacy only: expected product ID. |
+| `VITE_LEMONSQUEEZY_VARIANT_ID` | Legacy only: expected variant ID. |
 | `VITE_FEEDBACK_URL` | Optional feedback form, email, or community thread. |
 | `VITE_PILOT_ISSUE_URL` | Structured pilot application destination shown on `/pilot.html`. |
 | `VITE_SUPPORT_EMAIL` | Optional fallback pilot contact when no issue URL is configured. |
@@ -69,20 +69,17 @@ The price and `one-time founding license` wording are currently an experiment, n
 
 ## Payments and licensing
 
-1. Create the actual Lemon Squeezy product and variant.
-2. Set all three public ID variables and the checkout URL.
-3. Use a test license to verify a real successful activation response, wrong-product rejection, expired/disabled keys, and duplicate activation behavior.
-4. Deploy the same environment values to production and repeat the purchase-to-activation flow with a real or test order.
+Lemon Squeezy is closed to new sign-ups and will stop processing transactions on March 31, 2027. Do not create a new Lemon Squeezy store for this project. The existing activation code is retained only for an already-configured legacy account.
 
-The client compares `meta.store_id`, `meta.product_id`, and `meta.variant_id` from the activation response. Missing IDs or mismatches are rejected before Pro is unlocked.
+Before collecting money, choose a provider based on the seller's legal entity, country, payout account, product review, tax handling, and supported customer countries. See `docs/payments.md` for the current decision checklist and the minimum server-side order and entitlement flow.
 
-This is convenience licensing, not strong copy protection. Pro state and workspace data live in the browser, so a technical user can modify local storage. There is no server-side entitlement check, periodic revocation check, device deactivation, or cross-device license restore. For meaningful recurring revenue or anti-abuse requirements, add a backend that validates Lemon Squeezy webhooks and entitlements.
+Setting `VITE_PRO_CHECKOUT_URL` alone is not a complete fulfillment integration. A paid order must be verified by a trusted server through signed webhooks or API reconciliation, mapped to the correct product and price, and followed by durable entitlement or license delivery. Secrets and webhook verification must never use `VITE_` variables.
 
-If using Stripe Payment Links or another provider, do not present Lemon Squeezy activation as working. Implement that provider's fulfillment flow or remove the license form.
+The legacy client compares `meta.store_id`, `meta.product_id`, and `meta.variant_id` from the Lemon Squeezy activation response. Missing IDs or mismatches are rejected before Pro is unlocked. This is convenience licensing, not strong copy protection. Pro state and workspace data live in the browser, so a technical user can modify local storage. There is no provider-neutral entitlement service, periodic revocation check, device deactivation, or cross-device restore yet.
 
 ## Data and backups
 
-Workspace data is stored under the browser local-storage key `changepilot.workspace.v1`. It is not uploaded to a ChangePilot server by default. License activation contacts the configured license provider; analytics and feedback are optional and only contact their configured services.
+Workspace data is stored under the browser local-storage key `changepilot.workspace.v1`. It is not uploaded to a ChangePilot server by default. Legacy license activation contacts Lemon Squeezy only when configured; analytics and feedback are optional and only contact their configured services.
 
 Backup files contain project and client details. Treat them as confidential. Import accepts JSON up to 2 MB, validates the workspace structure, and asks before replacing current data. Import always preserves the current Pro entitlement and ignores `pro` inside the backup. Free workspaces cannot import backups containing more than one non-example project.
 
@@ -103,7 +100,7 @@ Before publishing a real domain:
 - Update the absolute Open Graph image URLs in `index.html`, `pilot.html`, and `template.html` if the production domain or repository path changes.
 - Set a real support/privacy contact and review `docs/privacy.md` and `docs/terms.md`.
 - Check the ChangePilot name, domain, trademarks, app-store/search availability, and duplicate products in the target markets.
-- Test production checkout, license activation, PDF output, backup restore, and mobile layouts.
+- Test production checkout, webhook fulfillment, refunds and revocation, PDF output, backup restore, and mobile layouts.
 - Complete business registration, tax, invoicing, refund, and consumer-law requirements for the seller's country and customers.
 
 ## Current limitations
@@ -121,6 +118,7 @@ Before publishing a real domain:
 - `docs/interview-guide.md` is the English customer interview script.
 - `docs/demand-log.csv` is the structured evidence log; it intentionally has no fabricated interviews.
 - `docs/launch-checklist.md` covers validation, release, measurement, and payment readiness.
+- `docs/payments.md` covers provider eligibility and the required payment, webhook, entitlement, refund, and reconciliation architecture.
 - `docs/launch-copy.md` contains English outreach and listing drafts.
 - `docs/privacy.md` and `docs/terms.md` are templates requiring legal review before production use.
 

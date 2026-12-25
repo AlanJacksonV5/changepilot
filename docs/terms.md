@@ -20,7 +20,7 @@ You may not misuse the service, interfere with its operation, attempt unauthoriz
 
 ## Plans, purchases, and refunds
 
-The free plan limits non-example projects as shown in the product. Paid features, price, billing interval, license duration, device limits, and refund terms must be stated at checkout and in the final commercial terms. Lemon Squeezy or another merchant of record may handle payment, tax, invoices, and refunds; those terms also apply. A license may be bound to the configured product and subject to activation limits.
+The free plan limits non-example projects as shown in the product. Paid features, price, billing interval, license duration, device limits, and refund terms must be stated at checkout and in the final commercial terms. The selected merchant of record or payment provider may handle payment, tax, invoices, and refunds; those terms also apply. A license or entitlement may be bound to the configured product, account, order, or activation limits.
 
 [Specify whether the current offer is one-time or recurring, license duration, support period, update policy, refund window, and any taxes.]
 

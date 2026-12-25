@@ -18,8 +18,8 @@ The initial segment is independent web designers/developers and studios of one t
 3. Feedback and pilot applications go through structured GitHub issue forms unless a private form endpoint is configured.
 4. The operator reviews the recent-incident answer and schedules a 20-minute interview.
 5. The participant tests with a sanitized real project and, where possible, sends the resulting document to a real client.
-6. The operator offers the configured `$19` one-time founding license through real checkout. No payment is collected by the application form.
-7. After purchase, the operator checks activation, refund risk, support burden, and whether the user creates or sends another change order.
+6. After provider approval, product configuration, and tested server-side fulfillment are complete, the operator offers the displayed one-time founding price through real checkout. Until then, the pilot CTA collects applications only; no payment is collected by the application form.
+7. After purchase, the operator checks entitlement delivery, webhook failures, refund risk, support burden, and whether the user creates or sends another change order.
 8. Weekly aggregate metrics determine whether to continue, narrow the segment, change the offer, or stop.
 
 ## Campaign links
@@ -59,7 +59,7 @@ Record aggregate values in `docs/pilot-metrics.csv`. GitHub issues provide appli
 | Pilot application | Completed `pilot-interest` issues or private form submissions |
 | Real project test | Interview notes and participant-confirmed test |
 | Checkout intent | `pilot_checkout_clicked` or checkout-provider sessions |
-| Payment | Lemon Squeezy orders, not clicks or verbal intent |
+| Payment | Paid orders from the selected provider and reconciled entitlement records, not clicks or verbal intent |
 | Value | Repeat change orders, lower handling time, or faster written approval |
 | Risk | Refunds, activation failures, lost backups, privacy complaints |
 
@@ -84,5 +84,7 @@ Every community has its own promotion rules. Do not use vote rings, fake testimo
 | 2026-12-25 | Search crawl notification | IndexNow accepted the sitemap's three URLs with HTTP 200 through `npm run seo:indexnow`; the hosted key file previously returned HTTP 200 with matching content. This verifies submission only, not indexing, ranking, traffic, or demand. |
 | 2026-12-25 | Demand inbox check | GitHub Issues API returned zero issues across all states. There are therefore no verified pilot applications, feedback issues, or customer interviews in that channel at this check. |
 | 2026-12-25 | Payments and private lead endpoint | Not configured; no order or private submission can be claimed. |
+| 2026-12-25 | Production deployment for commit `fe2d98c` | GitHub Pages Actions run `51753599910` completed successfully. This verifies deployment only, not demand or payments. |
+| 2026-12-25 | Payment provider review | Lemon Squeezy is closed to new sign-ups and ends transaction processing on 2027-03-31. Stripe Managed Payments and Paddle require entity, geography, product, payout, and account review; no provider has been approved or connected for this project. See `payments.md`. |
 
 Update this table with the exact public URL, post URLs, real interview count, paid orders, and revenue after they are verified.
