@@ -43,6 +43,8 @@ On 2026-12-28, additional HN Algolia searches covering the prior 30 days and que
 
 A later recheck expanded HN Algolia searches to 2025-2026 and reviewed the full text or relevant comment branches of recent discussions about freelancing, pricing, fixed-price work, and scope creep. It also reviewed all 19 questions returned by the freelancing Stack Exchange questions API since 2025-01-01. None provided a sufficiently specific new scope-change incident with a current workaround and measurable consequence to justify individualized outreach. Recent results were mostly AI-tool scope, internal software maintenance, general pricing/client-acquisition questions, or unrelated payment disputes. Reddit's public JSON endpoint could not be reached from this environment, so no Reddit conclusion was drawn. This negative search result does not mean the problem is absent; it means this pass did not verify a new target.
 
+A targeted same-day recheck used HN Algolia queries for `"change order"`, `"scope creep"`, `"out of scope"`, `"extra work"`, and `"unpaid revisions"` over the prior 30 days. The queries returned 112 unique comments; seven contained client/freelance/billing-related terms. Manual review found no independent new freelancer incident that met the outreach bar. The only directly relevant first-person item was the author's existing Dohodnuto launch comment, already recorded as competitor context. The Stack Exchange API returned only five freelancing questions since 2025-12-28, none about a specific scope-change or unpaid-extra-work incident. These are limited negative search results, not evidence that demand is absent.
+
 The observed alternatives now include absorbing small extras behind a higher rate, minimum-billing increments, invoice line items, formal change-order/PO processes, free calculators or templates, free contract-clause generators, and dedicated client-approval/audit workflows. Outreach should identify which alternative a participant already uses before presenting ChangePilot. A person with a working minimum-billing rule or invoice process may not need another standalone document tool, and a free clause generator may be enough if contract language is the main gap.
 
 ### Public collection rules
@@ -83,6 +85,7 @@ ChangePilot's proposed differentiators are a lightweight multi-project workspace
 - Record direct user statements separately from community summaries and our interpretation.
 - Prefer recent, specific incidents: the request, what was quoted, how long it took, what was lost, and what tool was used.
 - Ask about money and behavior already spent, not whether the idea is "interesting".
+- Treat pilot-form impact ranges, current software spend, and past payment answers as self-reported screening data, not independently verified losses, spend, or purchase intent.
 - Do not count compliments, upvotes, email signups, or feature requests as revenue validation.
 - Treat five interviews as qualitative signal only, not a representative market estimate.
 - Never store private client messages, real names, email addresses, or confidential SOW text in this public repository. Pseudonymize notes and keep consent/private contact records elsewhere.

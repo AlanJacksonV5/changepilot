@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for applying. This issue is public: use a pseudonym and never include real client names, private contract text, email addresses, license keys, or payment details. The GitHub account submitting the issue is the initial contact channel.
+        Thanks for applying. This issue is public: use a pseudonym and never include real client names, private contract text, email addresses, license keys, or payment details. Approximate financial details are optional. The GitHub account submitting the issue is the initial contact channel.
   - type: dropdown
     id: role
     attributes:
@@ -54,6 +54,45 @@ body:
         - Rarely
     validations:
       required: true
+  - type: textarea
+    id: recent-impact
+    attributes:
+      label: What was the approximate impact of that recent request?
+      description: >-
+        Optionally estimate extra hours, days of delay, and any amount that was
+        unbilled, discounted, or disputed. Enter "unknown" for anything you did
+        not track. Do not include client identities or confidential contract details.
+      placeholder: About 6 extra hours, a 3-day delay, and $400 billed after approval; $0 unbilled.
+    validations:
+      required: false
+  - type: dropdown
+    id: current-spend
+    attributes:
+      label: What do you currently spend on client-work software each month?
+      description: >-
+        Include the portion of estimates, contracts, invoicing, approval, or
+        project-management tools used for this work. An approximate range is fine.
+      options:
+        - $0; free or manual tools only
+        - $1-$19 per month
+        - $20-$49 per month
+        - $50-$99 per month
+        - $100 or more per month
+        - Unknown or prefer not to say
+    validations:
+      required: false
+  - type: dropdown
+    id: past-payment
+    attributes:
+      label: Have you previously paid for client-work software?
+      description: This is about actual payment, not interest in a future product.
+      options:
+        - Yes, for scope changes, estimates, invoicing, or client approvals
+        - Yes, for other client-work software
+        - No, I have never paid for client-work software
+        - Not sure or prefer not to say
+    validations:
+      required: false
   - type: dropdown
     id: price-intent
     attributes:
