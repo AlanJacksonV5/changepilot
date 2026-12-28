@@ -10,32 +10,41 @@ import {
 } from "lucide-react";
 import { initializeAnalytics, trackEvent } from "./lib/analytics";
 import {
-  attributionLabel,
   readAttribution,
   withAttribution,
-  withIssueSource,
 } from "./lib/attribution";
+import { getPilotApplications, type PilotApplicationChannel } from "./lib/pilot";
 import "./styles.css";
 import "./styles/pilot.css";
 
 function PilotPage() {
   const issueUrl = import.meta.env.VITE_PILOT_ISSUE_URL as string | undefined;
+  const pilotFormUrl = import.meta.env.VITE_PILOT_FORM_URL as string | undefined;
   const feedbackUrl = import.meta.env.VITE_FEEDBACK_URL as string | undefined;
   const checkoutUrl = import.meta.env.VITE_PRO_CHECKOUT_URL as string | undefined;
   const supportEmail = import.meta.env.VITE_SUPPORT_EMAIL as string | undefined;
   const price = (import.meta.env.VITE_PRO_PRICE as string | undefined) || "$19";
   const attribution = readAttribution(window.location.search);
-  const eventProps = attribution.utm_source ? { source: attribution.utm_source } : undefined;
-  const issueUrlWithSource = issueUrl ? withIssueSource(issueUrl, attribution) : undefined;
+  const eventProps: Record<string, string> = {};
+  if (attribution.utm_source) eventProps.source = attribution.utm_source;
   const demoUrl = withAttribution("./", attribution);
-  const sourceLine = attributionLabel(attribution);
-  const emailPilotUrl = supportEmail
-    ? `mailto:${supportEmail}?subject=${encodeURIComponent("ChangePilot paid pilot")}&body=${encodeURIComponent(
-        `Hi,\n\nI would like to apply for the ChangePilot pilot.\n\nRole:\nType of projects:\nMost recent extra request:\nHow I price and approve it today:\n${sourceLine ? `Source: ${sourceLine}\n` : ""}\nI understand that I should not include confidential client information.\n`,
-      )}`
-    : undefined;
-  const pilotUrl = issueUrlWithSource || emailPilotUrl;
-  const primaryPilotUrl = checkoutUrl || pilotUrl;
+  const applications = getPilotApplications({
+    issueUrl,
+    formUrl: pilotFormUrl,
+    supportEmail,
+    price,
+  }, attribution);
+  const primaryApplication = applications[0];
+  const primaryPilotUrl = checkoutUrl || primaryApplication?.href;
+  const applicationLinkNames: Record<PilotApplicationChannel, string> = {
+    github: "GitHub issue",
+    form: "Private application form",
+    email: "Email",
+  };
+
+  function trackApplication(channel: PilotApplicationChannel) {
+    trackEvent("pilot_apply_clicked", { ...eventProps, channel });
+  }
 
   useEffect(() => {
     initializeAnalytics();
@@ -83,7 +92,10 @@ function PilotPage() {
                 href={primaryPilotUrl}
                 target={primaryPilotUrl.startsWith("http") ? "_blank" : undefined}
                 rel="noreferrer"
-                onClick={() => trackEvent(checkoutUrl ? "pilot_checkout_clicked" : "pilot_apply_clicked", eventProps)}
+                onClick={() => trackEvent(checkoutUrl ? "pilot_checkout_clicked" : "pilot_apply_clicked", {
+                  ...eventProps,
+                  channel: primaryApplication?.channel || "unknown",
+                })}
               >
                 {checkoutUrl ? `Get Pro for ${price}` : "Apply for the paid pilot"}
               </a>
@@ -153,13 +165,13 @@ function PilotPage() {
               <li><Check size={16} /> Custom payment and approval terms</li>
               <li><Check size={16} /> No ChangePilot branding on exported PDFs</li>
             </ul>
-            {pilotUrl && !checkoutUrl ? (
+            {primaryApplication && !checkoutUrl ? (
               <a
                 className="button button-primary button-full"
-                href={pilotUrl}
-                target={pilotUrl.startsWith("http") ? "_blank" : undefined}
+                href={primaryApplication.href}
+                target={primaryApplication.href.startsWith("https:") ? "_blank" : undefined}
                 rel="noreferrer"
-                onClick={() => trackEvent("pilot_apply_clicked", eventProps)}
+                onClick={() => trackApplication(primaryApplication.channel)}
               >
                 Apply for the pilot <ArrowRight size={17} />
               </a>
@@ -169,7 +181,7 @@ function PilotPage() {
                 href={checkoutUrl}
                 target="_blank"
                 rel="noreferrer"
-                onClick={() => trackEvent("pilot_checkout_clicked")}
+                onClick={() => trackEvent("pilot_checkout_clicked", eventProps)}
               >
                 Continue to secure checkout <ArrowRight size={17} />
               </a>
@@ -177,6 +189,22 @@ function PilotPage() {
               <a className="button button-primary button-full" href="./">
                 Open the free demo <ArrowRight size={17} />
               </a>
+            )}
+            {applications.length > 1 && !checkoutUrl && (
+              <div className="pilot-alternatives" aria-label="Other pilot application methods">
+                <span>Other ways to apply:</span>
+                {applications.slice(1).map((application) => (
+                  <a
+                    key={application.channel}
+                    href={application.href}
+                    target={application.href.startsWith("https:") ? "_blank" : undefined}
+                    rel="noreferrer"
+                    onClick={() => trackApplication(application.channel)}
+                  >
+                    {applicationLinkNames[application.channel]}
+                  </a>
+                ))}
+              </div>
             )}
             <p className="pilot-fineprint">
               No payment is taken by a pilot application. Actual checkout, license

@@ -33,3 +33,24 @@ test("pilot application preserves campaign attribution in the issue form", async
   expect(url.searchParams.get("template")).toBe("pilot.yml");
   expect(url.searchParams.get("source")).toBe("reddit / community / pilot_2026_12");
 });
+
+test("pilot offers private form and email alternatives alongside GitHub", async ({ page }) => {
+  await page.goto("/pilot.html?utm_source=reddit&utm_medium=community&utm_campaign=pilot_2026_12");
+
+  const formLink = page.getByRole("link", { name: "Private application form", exact: true });
+  const emailLink = page.getByRole("link", { name: "Email", exact: true });
+  await expect(formLink).toBeVisible();
+  await expect(emailLink).toBeVisible();
+
+  const form = new URL((await formLink.getAttribute("href")) ?? "");
+  expect(form.origin).toBe("https://forms.example.com");
+  expect(form.searchParams.get("utm_source")).toBe("reddit");
+  expect(form.searchParams.get("utm_medium")).toBe("community");
+  expect(form.searchParams.get("utm_campaign")).toBe("pilot_2026_12");
+  expect(await formLink.getAttribute("target")).toBe("_blank");
+
+  const email = new URL((await emailLink.getAttribute("href")) ?? "");
+  expect(email.protocol).toBe("mailto:");
+  expect(email.pathname).toBe("pilot@example.com");
+  expect(email.searchParams.get("body")).toContain("Source: reddit / community / pilot_2026_12");
+});

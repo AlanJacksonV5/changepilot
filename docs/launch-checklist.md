@@ -8,6 +8,7 @@ Status date: 2026-12-28. The MVP, pilot page, public repository, and free templa
 - Confirmation of the seller's legal entity and country, plus a payment provider that accepts that entity and payout profile.
 - Real checkout, signed-webhook fulfillment, and refund/revocation testing.
 - Support contact and a reviewed privacy policy and terms.
+- [ ] Configure `VITE_PILOT_FORM_URL` or `VITE_SUPPORT_EMAIL` so users without GitHub have a working application route; the code supports both, but production values are still blank.
 - At least five real problem interviews and observed real-project use.
 - Production purchase-to-entitlement test and reconciliation against provider orders.
 
@@ -42,7 +43,7 @@ Pricing experiment: the displayed `$19` one-time founding offer is only a hypoth
 ## 3. Harden the production build
 
 - [ ] Set every production `VITE_` variable and rebuild.
-- [x] Run unit, type, E2E, production build, and dependency audit checks on 2026-12-28: 25 unit tests and 21 Playwright E2E tests passed, typecheck/build passed, and the official npm registry audit found zero vulnerabilities.
+- [x] Run unit, type, E2E, production build, and dependency audit checks on 2026-12-28: 28 unit tests and 22 Playwright E2E tests passed, typecheck/build passed, and the official npm registry audit found zero vulnerabilities.
 - [ ] Open the production URL in Chrome, Edge, Firefox, and Safari or BrowserStack.
 - [x] Check the app, pilot, and template at 390, 768, 1280, and 1440 px in Chromium for page-level horizontal overflow; all automated checks passed on 2026-12-28.
 - [ ] Complete manual visual and interaction review at those widths, including long client names and multipage documents.
@@ -69,7 +70,7 @@ Use `outreach-queue.csv` for the prioritized next actions and `launch-copy.md` f
 
 ## 5. Measure and decide
 
-Use UTM parameters on different posts and the checkout link. Plausible events currently include `project_created`, `upgrade_paywall_opened`, and `change_order_printed`; configure goals if using Plausible. Event data is aggregate and can be blocked, so do not treat it as a complete funnel.
+Use UTM parameters on different posts and the checkout link. Plausible events currently include `pilot_page_viewed`, `pilot_demo_clicked`, `pilot_apply_clicked` with a `channel` property, `pilot_checkout_clicked`, `project_created`, `upgrade_paywall_opened`, and `change_order_printed`; configure goals if using Plausible. Event data is aggregate and can be blocked, so do not treat it as a complete funnel.
 
 Review weekly:
 

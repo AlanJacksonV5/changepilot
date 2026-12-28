@@ -15,7 +15,7 @@ The initial segment is independent web designers/developers and studios of one t
 
 1. A targeted post, community answer, or personalized message links to `/pilot.html` with UTM source/medium/campaign parameters.
 2. The visitor tries the interactive demo without creating an account.
-3. Feedback and pilot applications go through structured GitHub issue forms unless a private form endpoint is configured.
+3. Feedback goes through the configured GitHub issue or feedback destination. Pilot applications can use the structured public GitHub form, a configured private form, or email; the latter two are optional and are shown alongside GitHub rather than replacing it automatically.
 4. The operator reviews the recent-incident answer and schedules a 20-minute interview.
 5. The participant tests with a sanitized real project and, where possible, sends the resulting document to a real client.
 6. After provider approval, product configuration, and tested server-side fulfillment are complete, the operator offers the displayed one-time founding price through real checkout. Until then, the pilot CTA collects applications only; no payment is collected by the application form.
@@ -35,7 +35,7 @@ https://alanjacksonv5.github.io/changepilot/pilot.html?utm_source=email&utm_medi
 
 Do not buy a large ad campaign before the page-to-demo and demo-to-pilot flow works. If a small ad test is later approved, use a fixed experiment budget and one segment, and do not count ad clicks as demand proof.
 
-The pilot CTA now forwards valid UTM source, medium, and campaign values into the GitHub issue's optional `source` field. Template-page CTAs preserve an inbound campaign and otherwise use the existing `template / seo` attribution. The app paywall and feedback links also preserve an inbound campaign, falling back to `app / paywall / paid_pilot` only when no valid source exists. This is editable, self-reported application attribution, not a count of unique visitors or verified sessions.
+The pilot CTA forwards valid UTM source, medium, and campaign values into the GitHub issue's optional `source` field and appends them to private-form URLs. Email applications include the same values in the message body. Template-page CTAs preserve an inbound campaign and otherwise use the existing `template / seo` attribution. The app paywall and feedback links also preserve an inbound campaign, falling back to `app / paywall / paid_pilot` only when no valid source exists. Application click events retain the UTM source and add a `channel` value of `github`, `form`, or `email`. This is self-reported application attribution and aggregate click data, not a count of unique visitors, completed submissions, or verified sessions.
 
 ## Qualitative gates
 
@@ -51,14 +51,14 @@ Do not proceed to integrations, mobile apps, or accounts unless repeated real us
 
 ## Weekly metrics
 
-Record aggregate values in `docs/pilot-metrics.csv`. GitHub issues provide application counts; traffic events require a configured privacy-friendly analytics service. If analytics is unavailable, mark traffic as unknown instead of inventing it.
+Record aggregate values in `docs/pilot-metrics.csv`. GitHub issues provide only GitHub application counts; private-form submissions and monitored emails must be counted separately and deduplicated where possible. Traffic and click events require a configured privacy-friendly analytics service. If analytics is unavailable, mark traffic and clicks as unknown instead of inventing them.
 
 | Stage | Evidence |
 | --- | --- |
 | Reach | UTM-identified sessions or referrer data |
 | Demo | `pilot_demo_clicked`, `project_created`, or direct app usage |
 | Feedback | Feedback issues and support messages |
-| Pilot application | Completed `pilot-interest` issues or private form submissions |
+| Pilot application | Completed `pilot-interest` issues, private-form submissions, or qualifying emails, counted by channel |
 | Real project test | Interview notes and participant-confirmed test |
 | Checkout intent | `pilot_checkout_clicked` or checkout-provider sessions |
 | Payment | Paid orders from the selected provider and reconciled entitlement records, not clicks or verbal intent |
@@ -104,5 +104,6 @@ Every community has its own promotion rules. Do not use vote rings, fake testimo
 | 2026-12-28 | Accessibility release deployment and production verification | Remote commit `af8518134553eb386efae586ed9d397ed1cfa9cd` exactly matched the local source tree and deployed successfully in Pages Actions run `52248985377`. App, pilot, and template returned HTTP 200. The separate 15-step production workflow passed again, including calculations, persistence, approvals, message generation, real backup download/import, corrupt-backup rejection, free-plan limits, locked production terms, PDF generation, empty state, and required fields. Production browser checks also passed for dialog and mobile-navigation focus behavior, blocked/full storage warning, and absence of page JavaScript errors. GitHub Issues API returned zero issues across all states after deployment; verified applications, interviews, real pilot projects, paid orders, and revenue therefore remain zero. No community post, direct message, email, ad purchase, checkout, or entitlement delivery was performed. |
 | 2026-12-28 | Pilot screening and demand-search record | Added optional public pilot-application fields for approximate extra hours/delay/unbilled amount, current monthly client-work software spend, and actual past payment for client-work software. The privacy warning and evidence standard now state that these are optional self-reported screening data, not verified financials or purchase evidence; hypothetical `$19` intent remains separate. The issue form parsed as valid YAML with unique field IDs. Verification passed 25 unit tests, typecheck, production build, 21 Playwright E2E tests, and the official npm registry audit with zero vulnerabilities. A targeted 30-day HN search returned 112 unique comments but no independent qualified outreach target; five recent Stack Exchange questions produced none. No demand-log record, interview, application, or order was added from this negative search. |
 | 2026-12-28 | Pilot screening release deployment | Remote commit `30f7a663adac1d2daff7c8e63348bf07613632d8` exactly matched the local source tree and deployed successfully in Pages Actions run `52259037374`. The three production URLs returned HTTP 200, and a production browser smoke check passed sample totals (`$2,375.00`, 25 h, +8 days), client-message generation, the pilot issue-template link, and template loading with zero page JavaScript errors. The default-branch issue template contained all three new field IDs. Anonymous GitHub users are redirected to sign in before the new-issue form renders, so the form was not visually submitted or inspected while logged out; no test issue was created. GitHub Issues API still returned zero issues and pull requests. |
+| 2026-12-28 | Account-free pilot application alternatives | Added optional `VITE_PILOT_FORM_URL` and made `VITE_SUPPORT_EMAIL` an additional application channel alongside GitHub, rather than only a fallback when no issue URL exists. The email draft now collects role, project type, recent incident, current workflow, frequency, optional impact and software-spend evidence, price intent, real-test willingness, and attribution. Link construction accepts only HTTPS issue/form URLs and validated email addresses; malformed or unsafe destinations are omitted. Application clicks preserve UTM source and include the selected channel. Privacy documentation now distinguishes public GitHub issues from third-party forms and email. Local verification passed 28 unit tests across 6 files, typecheck, 22 Playwright E2E tests, production build, and the official npm registry audit with zero vulnerabilities. Test form/email values exist only in Playwright configuration; both production values remain blank until the operator supplies a real form and monitored inbox. No application, interview, payment, or revenue was created. |
 
 Update this table with the exact public URL, post URLs, real interview count, paid orders, and revenue after they are verified.

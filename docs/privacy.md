@@ -24,6 +24,10 @@ Analytics are disabled unless the operator configures Plausible. When enabled, t
 
 The feedback button opens the configured form, email address, or community page. Information you choose to submit there is handled by that service and its privacy policy. Checkout and documentation links have their own data practices.
 
+## Pilot applications
+
+The GitHub pilot issue form is public and requires a GitHub account. Do not submit real names, email addresses, client identities, confidential contract text, license keys, or payment details in that public issue. If a private application form or email option is configured, your submission is processed by that form provider or delivered to the operator's inbox instead. Those services may retain message content, email addresses, technical logs, and other metadata under their own policies. The operator must identify the selected processors, retention period, legal basis, and contact details here before enabling a private form or accepting email applications.
+
 ## Legal bases and rights
 
 Where privacy laws such as the GDPR or UK GDPR apply, the operator must identify the applicable legal bases for any processing and provide information about access, correction, deletion, restriction, objection, portability, and complaint rights. Browser-local workspace data can usually be exported or erased by the user through backup and browser controls; the operator may not be able to identify or recover it without an account.

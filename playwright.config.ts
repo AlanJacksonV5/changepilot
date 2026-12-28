@@ -21,6 +21,8 @@ export default defineConfig({
     env: {
       VITE_PILOT_ISSUE_URL:
         "https://github.com/AlanJacksonV5/changepilot/issues/new?template=pilot.yml",
+      VITE_PILOT_FORM_URL: "https://forms.example.com/change-pilot/pilot",
+      VITE_SUPPORT_EMAIL: "pilot@example.com",
     },
   },
 });

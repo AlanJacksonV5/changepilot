@@ -61,11 +61,14 @@ Copy `.env.example` to `.env.local` for local configuration. Only `VITE_` variab
 | `VITE_LEMONSQUEEZY_VARIANT_ID` | Legacy only: expected variant ID. |
 | `VITE_FEEDBACK_URL` | Optional feedback form, email, or community thread. |
 | `VITE_PILOT_ISSUE_URL` | Structured pilot application destination shown on `/pilot.html`. |
-| `VITE_SUPPORT_EMAIL` | Optional fallback pilot contact when no issue URL is configured. |
+| `VITE_PILOT_FORM_URL` | Optional private pilot application form. UTM parameters are appended so the form can prefill hidden source fields. |
+| `VITE_SUPPORT_EMAIL` | Optional pilot contact. It is shown alongside configured GitHub/form destinations and also works when they are absent. |
 | `VITE_PLAUSIBLE_DOMAIN` | Enables Plausible when set together with the script URL. |
 | `VITE_PLAUSIBLE_SRC` | Plausible script URL. |
 
 The price and `one-time founding license` wording are currently an experiment, not a validated pricing decision. If the commercial offer changes, update the upgrade dialog as well as the environment value.
+
+GitHub issue applications are public and require a GitHub account. Configure a private form or support email to offer an account-free, confidential application route. The production values remain blank until a real form or monitored inbox is supplied; test addresses in Playwright configuration are never included in the production build. Only HTTPS issue/form URLs and basic email addresses are accepted.
 
 ## Payments and licensing
 
@@ -79,7 +82,7 @@ The legacy client compares `meta.store_id`, `meta.product_id`, and `meta.variant
 
 ## Data and backups
 
-Workspace data is stored under the browser local-storage key `changepilot.workspace.v1`. It is not uploaded to a ChangePilot server by default. Legacy license activation contacts Lemon Squeezy only when configured; analytics and feedback are optional and only contact their configured services.
+Workspace data is stored under the browser local-storage key `changepilot.workspace.v1`. It is not uploaded to a ChangePilot server by default. Legacy license activation contacts Lemon Squeezy only when configured; analytics, feedback, and optional pilot form/email destinations are contacted only through links or services the operator configures.
 
 Backup files contain project and client details. Treat them as confidential. Import accepts JSON up to 2 MB, validates the workspace structure, and asks before replacing current data. Import always preserves the current Pro entitlement and ignores `pro` inside the backup. Free workspaces cannot import backups containing more than one non-example project.
 
