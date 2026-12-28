@@ -81,7 +81,6 @@ export function ProjectForm({
               <label className="field">
                 <span>Project name *</span>
                 <input
-                  autoFocus
                   required
                   value={form.name}
                   onChange={(event) => update("name", event.target.value)}

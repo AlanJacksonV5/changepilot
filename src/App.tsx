@@ -78,9 +78,16 @@ export default function App() {
   const [workspace, setWorkspace] = useState<Workspace>(loadWorkspace);
   const [modal, setModal] = useState<ModalState>(null);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(
+    () => window.matchMedia("(max-width: 760px)").matches,
+  );
   const [toast, setToast] = useState("");
   const toastTimer = useRef<number | undefined>(undefined);
   const backupInputRef = useRef<HTMLInputElement>(null);
+  const sidebarRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const sidebarCloseRef = useRef<HTMLButtonElement>(null);
+  const wasMobileNavOpen = useRef(false);
 
   const activeProject = useMemo(
     () =>
@@ -114,19 +121,73 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    saveWorkspace(workspace);
-  }, [workspace]);
+    const media = window.matchMedia("(max-width: 760px)");
+    const onChange = (event: MediaQueryListEvent) => {
+      setIsMobileViewport(event.matches);
+      if (!event.matches) setMobileNavOpen(false);
+    };
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
 
   useEffect(() => {
-    const onBeforePrint = () => trackEvent("change_order_printed");
-    window.addEventListener("beforeprint", onBeforePrint);
-    return () => window.removeEventListener("beforeprint", onBeforePrint);
-  }, []);
+    if (!isMobileViewport) return;
+
+    if (!mobileNavOpen) {
+      if (wasMobileNavOpen.current) {
+        wasMobileNavOpen.current = false;
+        menuButtonRef.current?.focus();
+      }
+      return;
+    }
+
+    wasMobileNavOpen.current = true;
+    const focusTimer = window.setTimeout(() => sidebarCloseRef.current?.focus(), 0);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileNavOpen(false);
+        return;
+      }
+      if (event.key !== "Tab" || !sidebarRef.current) return;
+
+      const focusable = sidebarRef.current.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isMobileViewport, mobileNavOpen]);
 
   const notify = useCallback((message: string) => {
     window.clearTimeout(toastTimer.current);
     setToast(message);
     toastTimer.current = window.setTimeout(() => setToast(""), 3200);
+  }, []);
+
+  useEffect(() => {
+    if (!saveWorkspace(workspace)) {
+      notify("Changes are not being saved in this browser. Export a JSON backup to keep them.");
+    }
+  }, [workspace, notify]);
+
+  useEffect(() => {
+    const onBeforePrint = () => trackEvent("change_order_printed");
+    window.addEventListener("beforeprint", onBeforePrint);
+    return () => window.removeEventListener("beforeprint", onBeforePrint);
   }, []);
 
   const selectProject = (projectId: string) => {
@@ -367,13 +428,20 @@ export default function App() {
           onClick={() => setMobileNavOpen(false)}
         />
       )}
-      <aside className={`sidebar ${mobileNavOpen ? "sidebar-open" : ""}`}>
+      <aside
+        ref={sidebarRef}
+        id="project-navigation"
+        className={`sidebar ${mobileNavOpen ? "sidebar-open" : ""}`}
+        aria-label="Projects and workspace"
+        inert={isMobileViewport && !mobileNavOpen ? true : undefined}
+      >
         <div className="sidebar-brand-row">
           <a className="brand" href={homeUrl} aria-label="ChangePilot home">
             <span className="brand-mark"><FileCheck2 size={21} /></span>
             <span>ChangePilot</span>
           </a>
           <button
+            ref={sidebarCloseRef}
             type="button"
             className="icon-button sidebar-close"
             onClick={() => setMobileNavOpen(false)}
@@ -485,13 +553,16 @@ export default function App() {
         </div>
       </aside>
 
-      <main className="main-area">
+      <main className="main-area" inert={isMobileViewport && mobileNavOpen ? true : undefined}>
         <div className="mobile-topbar">
           <button
+            ref={menuButtonRef}
             type="button"
             className="icon-button"
             onClick={() => setMobileNavOpen(true)}
             aria-label="Open navigation"
+            aria-controls="project-navigation"
+            aria-expanded={mobileNavOpen}
           >
             <Menu size={20} />
           </button>

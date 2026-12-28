@@ -166,7 +166,7 @@
 .request-row:last-child { border-bottom: 0; }
 .request-row:hover { background: #fbfcfa; }
 .request-excluded { background: #fafbfa; }
-.request-excluded .request-main, .request-excluded .request-amount { opacity: .62; }
+.request-excluded .request-title { color: var(--muted); }
 .request-check { display: grid; place-items: center; padding-top: 3px; }
 .request-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
 .request-main { min-width: 0; }
@@ -196,7 +196,7 @@
 .request-rate {
   display: block;
   margin-top: 7px;
-  color: #7b8780;
+  color: #68746c;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
 }
@@ -211,7 +211,7 @@
   line-height: 1.2;
   border-radius: 4px;
 }
-.status-draft { color: #66736b; background: #eef1ee; }
+.status-draft { color: #616d65; background: #eef1ee; }
 .status-sent { color: #315f82; background: #eaf2f8; }
 .status-approved { color: #226348; background: #e6f3ec; }
 .status-declined { color: #8d403a; background: #f9ecea; }

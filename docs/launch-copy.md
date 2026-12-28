@@ -54,17 +54,19 @@ It has an editable example and no account requirement. Please don't enter real c
 
 Before posting, check the current rules and karma/account requirements of the specific subreddit or forum. Some communities ban product links or require a dedicated feedback thread. If so, contribute to the discussion or use the permitted thread instead.
 
-## Hacker News / Show HN draft
+## Hacker News / Show HN operator-only fact sheet
 
-Title: Show HN: ChangePilot – Price client change requests and generate change orders
+On 2026-12-28, the official Hacker News guidelines and Show HN rules were checked at https://news.ycombinator.com/newsguidelines.html and https://news.ycombinator.com/showhn.html. HN prohibits generated or AI-edited text and automated posting. Do not copy an AI-written draft from this file or automate a submission.
 
-Text:
+If the operator chooses Show HN, they must write the title and text in their own words and submit manually from a genuine account. Recheck the rules immediately before submission and obtain explicit confirmation of the final target, title, and text. Submit the working app at https://alanjacksonv5.github.io/changepilot/ rather than a landing page, sign-up page, or fundraising page. Never request upvotes, comments, or votes from friends.
 
-ChangePilot is a local-first React app for estimating extra client work and generating a change order and client message. I'd value feedback from people who run fixed-price projects, especially on the calculation model and approval workflow. Data stays in local storage, with JSON import/export. No account is needed for the demo.
+Verified facts the operator can include in their own wording:
 
-URL: https://alanjacksonv5.github.io/changepilot/pilot.html
-
-Follow the current Show HN guidelines and avoid asking others to vote or comment.
+- ChangePilot estimates additional client work and produces a fee, schedule impact, change-order document, and English client message.
+- It is intended for freelancers and one-to-four-person studios handling scope changes.
+- The app runs without an account; workspace data is stored in the browser and JSON backup/import is available.
+- The free plan supports one client project. Pro checkout and automatic entitlement delivery are not live, so do not describe a completed self-serve purchase.
+- No real customer interview, paid pilot, or revenue has been verified; do not claim traction or outcomes.
 
 ## Thread-first response drafts
 

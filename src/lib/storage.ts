@@ -23,7 +23,13 @@ export function createInitialWorkspace(): Workspace {
 }
 
 export function loadWorkspace(): Workspace {
-  const raw = localStorage.getItem(STORAGE_KEY);
+  let raw: string | null;
+  try {
+    raw = localStorage.getItem(STORAGE_KEY);
+  } catch (error) {
+    console.warn("Browser storage is unavailable.", error);
+    return createInitialWorkspace();
+  }
   if (!raw) return createInitialWorkspace();
 
   try {
@@ -34,8 +40,14 @@ export function loadWorkspace(): Workspace {
   }
 }
 
-export function saveWorkspace(workspace: Workspace): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(workspace));
+export function saveWorkspace(workspace: Workspace): boolean {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(workspace));
+    return true;
+  } catch (error) {
+    console.warn("Could not save the workspace.", error);
+    return false;
+  }
 }
 
 export function parseWorkspace(raw: string): Workspace {

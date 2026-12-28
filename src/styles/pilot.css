@@ -86,7 +86,7 @@
   justify-content: center;
   margin: 22px 0 0;
   padding: 0;
-  color: #68766d;
+  color: #626e67;
   font-size: 12px;
   list-style: none;
 }
@@ -126,7 +126,7 @@
 
 .pilot-steps article { position: relative; padding: 28px 30px 30px 0; }
 .pilot-steps article + article { padding-left: 30px; border-left: 1px solid #d6dfd7; }
-.pilot-steps article > span { position: absolute; top: 30px; right: 24px; color: #9aa79e; font-size: 11px; }
+.pilot-steps article > span { position: absolute; top: 30px; right: 24px; color: #68736c; font-size: 11px; }
 .pilot-steps svg { color: #176b52; }
 .pilot-steps h3 { margin-top: 17px; font-size: 17px; }
 .pilot-steps p { margin-top: 9px; color: #637168; font-size: 13.5px; line-height: 1.65; }
@@ -154,11 +154,11 @@
 
 .pilot-price-row { display: flex; gap: 12px; align-items: baseline; }
 .pilot-price-row strong { color: #173f35; font-size: 38px; line-height: 1; }
-.pilot-price-row span { color: #68766d; font-size: 12px; }
+.pilot-price-row span { color: #626e67; font-size: 12px; }
 .pilot-offer-card ul { display: grid; gap: 11px; margin: 23px 0; padding: 20px 0 0; border-top: 1px solid #e1e7e1; list-style: none; }
 .pilot-offer-card li { display: flex; gap: 8px; align-items: center; color: #435249; font-size: 13px; }
 .pilot-offer-card li svg { flex: 0 0 auto; color: #176b52; }
-.pilot-fineprint { margin-top: 12px; color: #7a867e; font-size: 11px; line-height: 1.5; }
+.pilot-fineprint { margin-top: 12px; color: #68736c; font-size: 11px; line-height: 1.5; }
 
 .pilot-privacy-note {
   display: flex;
@@ -172,7 +172,7 @@
 
 .pilot-privacy-note > svg { flex: 0 0 auto; margin-top: 2px; color: #176b52; }
 .pilot-privacy-note h3 { font-size: 13.5px; }
-.pilot-privacy-note p { max-width: 880px; margin-top: 5px; color: #69766e; font-size: 12.5px; line-height: 1.6; }
+.pilot-privacy-note p { max-width: 880px; margin-top: 5px; color: #626e67; font-size: 12.5px; line-height: 1.6; }
 
 .pilot-footer {
   display: flex;
@@ -180,7 +180,7 @@
   width: min(1180px, calc(100% - 48px));
   margin: 0 auto;
   padding: 24px 0 30px;
-  color: #758178;
+  color: #647068;
   font-size: 12px;
   border-top: 1px solid #d6dfd7;
 }

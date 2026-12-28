@@ -6,8 +6,8 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   --ink: #18231e;
-  --muted: #69756e;
-  --subtle: #8a948e;
+  --muted: #626e67;
+  --subtle: #68736c;
   --line: #dfe5df;
   --line-strong: #ccd5cd;
   --surface: #ffffff;
@@ -245,7 +245,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   gap: 6px;
   align-items: center;
   padding: 7px 9px 2px;
-  color: #718a7d;
+  color: #8aa398;
   font-size: 10.5px;
 }
 

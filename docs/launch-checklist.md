@@ -42,14 +42,16 @@ Pricing experiment: the displayed `$19` one-time founding offer is only a hypoth
 ## 3. Harden the production build
 
 - [ ] Set every production `VITE_` variable and rebuild.
-- [ ] Run unit, type, E2E, production build, and dependency audit checks.
+- [x] Run unit, type, E2E, production build, and dependency audit checks on 2026-12-28: 25 unit tests and 21 Playwright E2E tests passed, typecheck/build passed, and the official npm registry audit found zero vulnerabilities.
 - [ ] Open the production URL in Chrome, Edge, Firefox, and Safari or BrowserStack.
-- [ ] Test 390 px, 768 px, 1280 px, and 1440 px layouts.
+- [x] Check the app, pilot, and template at 390, 768, 1280, and 1440 px in Chromium for page-level horizontal overflow; all automated checks passed on 2026-12-28.
+- [ ] Complete manual visual and interaction review at those widths, including long client names and multipage documents.
 - [ ] Print a multipage order and inspect page breaks, colors, margins, and headers/footers.
-- [ ] Test copy fallback, JSON export/import, malformed backups, free-project limits, and browser storage disabled/full.
+- [x] In Chromium, test copy fallback, JSON export/import, malformed backups, free-project limits, and storage disabled/full; the functional checks passed, including the failed-save backup warning on 2026-12-28.
 - [ ] Verify no client text is sent to analytics and no secret exists in the JavaScript bundle.
 - [ ] Add a real OG image absolute URL after assigning the production domain and validate social previews.
-- [ ] Run an accessibility audit and keyboard-only pass.
+- [x] Run automated axe WCAG A/AA scans at 390 and 1440 px on all three pages and targeted keyboard checks for dialogs and mobile navigation; no serious/critical violations or tested focus failures remained on 2026-12-28.
+- [ ] Complete a manual full keyboard-only and screen-reader pass, including every form, paywall, backup flow, and generated document.
 
 ## 4. Publish and distribute
 

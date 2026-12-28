@@ -66,7 +66,6 @@ export function RequestForm({
           <label className="field">
             <span>Request title *</span>
             <input
-              autoFocus
               required
               value={form.title}
               onChange={(event) => update("title", event.target.value)}
