@@ -10,12 +10,14 @@ import { activateLicense, isLicenseActivationConfigured } from "../lib/license";
 import { Modal } from "./Modal";
 
 interface UpgradeDialogProps {
+  pilotUrl: string;
   onClose: () => void;
   onActivated: (instanceId?: string) => void;
   onDevUnlock: () => void;
 }
 
 export function UpgradeDialog({
+  pilotUrl,
   onClose,
   onActivated,
   onDevUnlock,
@@ -90,7 +92,7 @@ export function UpgradeDialog({
         {!checkoutUrl && (
           <a
             className="button button-secondary button-full"
-            href="./pilot.html?utm_source=app&utm_medium=paywall&utm_campaign=paid_pilot"
+            href={pilotUrl}
           >
             Apply for a paid pilot <ArrowUpRight size={17} />
           </a>

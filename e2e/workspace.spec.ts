@@ -111,6 +111,24 @@ test("project, request, paywall, pro and message workflow", async ({ page, conte
   await expect(page.getByRole("dialog", { name: "Create a project" })).toBeVisible();
 });
 
+test("preserves campaign attribution through the paywall", async ({ page }) => {
+  await page.goto("/?utm_source=hackernews&utm_medium=community&utm_campaign=pilot_2026_12");
+  await page.getByRole("button", { name: "Upgrade to Pro" }).click();
+
+  const applyLink = page.getByRole("link", { name: "Apply for a paid pilot" });
+  const href = await applyLink.getAttribute("href");
+  const query = new URL(href!, "https://example.test").searchParams;
+
+  expect(query.get("utm_source")).toBe("hackernews");
+  expect(query.get("utm_medium")).toBe("community");
+  expect(query.get("utm_campaign")).toBe("pilot_2026_12");
+
+  await page.getByRole("button", { name: "Close dialog" }).click();
+  await page.getByRole("link", { name: "ChangePilot home" }).click();
+  await expect(page).toHaveURL(/utm_source=hackernews/);
+  await expect(page.getByRole("heading", { name: "Northstar Coffee website" })).toBeVisible();
+});
+
 test("backup import validates data and preserves the current license", async ({ page }) => {
   const fileInput = page.getByLabel("Import workspace backup");
 

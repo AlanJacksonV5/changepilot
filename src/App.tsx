@@ -43,6 +43,11 @@ import {
 } from "./lib/storage";
 import { createSampleProject } from "./lib/sample";
 import { initializeAnalytics, trackEvent } from "./lib/analytics";
+import {
+  resolveAttribution,
+  withAttribution,
+  withIssueSource,
+} from "./lib/attribution";
 import { ProjectForm } from "./components/ProjectForm";
 import { RequestForm } from "./components/RequestForm";
 import { OrderPreview } from "./components/OrderPreview";
@@ -61,6 +66,12 @@ const STATUS_LABELS: Record<RequestStatus, string> = {
   sent: "Sent",
   approved: "Approved",
   declined: "Declined",
+};
+
+const APP_ATTRIBUTION = {
+  utm_source: "app",
+  utm_medium: "paywall",
+  utm_campaign: "paid_pilot",
 };
 
 export default function App() {
@@ -91,6 +102,12 @@ export default function App() {
     (project) => !project.isSample,
   ).length;
   const feedbackUrl = import.meta.env.VITE_FEEDBACK_URL as string | undefined;
+  const attribution = resolveAttribution(window.location.search, APP_ATTRIBUTION);
+  const homeUrl = withAttribution("./", attribution);
+  const pilotUrl = withAttribution("./pilot.html", attribution);
+  const feedbackHref = feedbackUrl
+    ? withIssueSource(feedbackUrl, attribution)
+    : undefined;
 
   useEffect(() => {
     initializeAnalytics();
@@ -352,7 +369,7 @@ export default function App() {
       )}
       <aside className={`sidebar ${mobileNavOpen ? "sidebar-open" : ""}`}>
         <div className="sidebar-brand-row">
-          <a className="brand" href="/" aria-label="ChangePilot home">
+          <a className="brand" href={homeUrl} aria-label="ChangePilot home">
             <span className="brand-mark"><FileCheck2 size={21} /></span>
             <span>ChangePilot</span>
           </a>
@@ -456,8 +473,8 @@ export default function App() {
               aria-label="Import workspace backup"
               hidden
             />
-            {feedbackUrl && (
-              <a href={feedbackUrl} target="_blank" rel="noreferrer">
+            {feedbackHref && (
+              <a href={feedbackHref} target="_blank" rel="noreferrer">
                 <MessageCircleQuestion size={16} /> Share feedback
               </a>
             )}
@@ -762,6 +779,7 @@ export default function App() {
       )}
       {modal?.type === "upgrade" && (
         <UpgradeDialog
+          pilotUrl={pilotUrl}
           onClose={() => setModal(null)}
           onActivated={activatePro}
           onDevUnlock={() => activatePro()}
