@@ -1,6 +1,6 @@
 # Launch and validation checklist
 
-Status date: 2026-12-25. The MVP, pilot page, public repository, and free template are live on GitHub Pages. Automated checks pass. No real customer interview, production payment, paid order, or revenue has been verified.
+Status date: 2026-12-28. The MVP, pilot page, public repository, and free template are live on GitHub Pages. Automated checks pass. No real customer interview, production payment, paid order, or revenue has been verified.
 
 ## Current blockers
 
@@ -52,6 +52,8 @@ Pricing experiment: the displayed `$19` one-time founding offer is only a hypoth
 - [ ] Run an accessibility audit and keyboard-only pass.
 
 ## 4. Publish and distribute
+
+Use `outreach-queue.csv` for the prioritized next actions and `launch-copy.md` for tailored drafts. Verify current community rules and account eligibility immediately before posting.
 
 - [x] Deploy `dist/` to GitHub Pages and verify HTTPS.
 - [x] Publish a copyable free change order template for search-driven acquisition.

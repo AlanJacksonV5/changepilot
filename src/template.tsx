@@ -9,15 +9,17 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { initializeAnalytics, trackEvent } from "./lib/analytics";
+import { resolveAttribution, withAttribution } from "./lib/attribution";
 import { copyText } from "./lib/clipboard";
 import "./styles.css";
 import "./styles/pilot.css";
 import "./styles/template.css";
 
-const APP_URL =
-  "./?utm_source=template&utm_medium=seo&utm_campaign=free_change_order_template";
-const PILOT_URL =
-  "./pilot.html?utm_source=template&utm_medium=seo&utm_campaign=free_change_order_template#pilot";
+const TEMPLATE_ATTRIBUTION = {
+  utm_source: "template",
+  utm_medium: "seo",
+  utm_campaign: "free_change_order_template",
+};
 
 const TEMPLATE_TEXT = `FREELANCE CHANGE ORDER
 
@@ -128,6 +130,9 @@ const faqSchema = {
 
 function TemplatePage() {
   const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
+  const attribution = resolveAttribution(window.location.search, TEMPLATE_ATTRIBUTION);
+  const appUrl = withAttribution("./", attribution);
+  const pilotUrl = withAttribution("./pilot.html#pilot", attribution);
 
   useEffect(() => {
     initializeAnalytics();
@@ -171,7 +176,7 @@ function TemplatePage() {
         <nav className="pilot-nav" aria-label="Main navigation">
           <a href="./template.html" aria-current="page">Free template</a>
           <a href="./pilot.html#workflow">How it works</a>
-          <a className="button button-small button-secondary" href={APP_URL}>
+          <a className="button button-small button-secondary" href={appUrl}>
             Open app <ArrowRight size={15} />
           </a>
         </nav>
@@ -199,7 +204,7 @@ function TemplatePage() {
             <button className="button button-secondary" type="button" onClick={handleDownload}>
               <Download size={17} /> Download .txt
             </button>
-            <a className="button button-secondary" href={APP_URL}>
+            <a className="button button-secondary" href={appUrl}>
               Generate automatically <ArrowRight size={17} />
             </a>
           </div>
@@ -310,10 +315,10 @@ function TemplatePage() {
               <p>Add tasks, hours, rates, and delay days. ChangePilot calculates the total and revised date, then prepares the client message and document.</p>
             </div>
             <div className="template-bottom-actions">
-              <a className="button button-primary" href={APP_URL}>
+              <a className="button button-primary" href={appUrl}>
                 Open the free app <ArrowRight size={17} />
               </a>
-              <a className="button button-secondary" href={PILOT_URL}>
+              <a className="button button-secondary" href={pilotUrl}>
                 Paid pilot details
               </a>
             </div>
@@ -326,7 +331,7 @@ function TemplatePage() {
         <div>
           <a href="./template.html">Free template</a>
           <a href="./pilot.html">Pilot</a>
-          <a href={APP_URL}>Open app</a>
+          <a href={appUrl}>Open app</a>
         </div>
       </footer>
     </div>

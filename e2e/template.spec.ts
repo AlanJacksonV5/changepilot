@@ -43,3 +43,16 @@ test("template FAQ expands and pilot links to the template", async ({ page }) =>
   await page.getByText("Is a change order the same as an invoice?", { exact: true }).click();
   await expect(faq.getByText("No. A change order agrees to new scope", { exact: false })).toBeVisible();
 });
+
+test("template CTAs preserve an inbound community campaign", async ({ page }) => {
+  await page.goto("/template.html?utm_source=reddit&utm_medium=community&utm_campaign=pilot_2026_12");
+
+  const pilotLink = page.getByRole("link", { name: "Paid pilot details", exact: true });
+  const href = await pilotLink.getAttribute("href");
+  const url = new URL(href ?? "", "http://127.0.0.1:4173/template.html");
+
+  expect(url.pathname).toBe("/pilot.html");
+  expect(url.hash).toBe("#pilot");
+  expect(url.searchParams.get("utm_source")).toBe("reddit");
+  expect(url.searchParams.get("utm_campaign")).toBe("pilot_2026_12");
+});

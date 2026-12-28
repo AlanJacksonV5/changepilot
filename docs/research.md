@@ -1,12 +1,13 @@
 # Demand research
 
-Research date: 2026-12-25. This is an ongoing desk-research record, not proof of product-market fit.
+Initial research: 2026-12-25. Updated: 2026-12-28. This is an ongoing desk-research record, not proof of product-market fit.
 
 ## What is actually known
 
 | Evidence | Observation | What it does not prove |
 | --- | --- | --- |
 | Direct visit to [ScopeClause](https://www.scopeclause.com/) on 2026-12-25 | Its homepage targets fixed-price web and Shopify agencies in the US and UK, compares requests with the SOW, quotes clauses, and creates approval workflows. Its pricing page showed a free pilot and listed Studio at $49/month, Team at $119/month, and Agency at $199/month when visited. | That visitors pay, renew, or that these prices convert. The page may describe an early pilot or change prices. |
+| [Dohodnuto.com / Agreed Show HN](https://news.ycombinator.com/item?id=50696856), checked 2026-12-28 | The author described recording a requested change, its difference from the brief, cost, and deadline impact, then sending it for client acceptance or decline with a digital record and an email generator. The public discussion contained the author's announcement and no independent user comment when checked. | Current product traction, revenue, reliability, or user satisfaction. The linked site could not be verified in this pass because the HTTPS connection failed. |
 | Search result for [ScopeSlip](https://digital-marahau.itch.io/scopeslip), not directly verified because the host connection failed | The search summary described a browser-based scope-change tool with local data, JSON backup, PDF export, and a free or voluntary-payment model. | Current availability, feature completeness, usage, revenue, or user satisfaction. |
 | Search results for ScopePaid and third-party directory copy | Directory material described another change-order product and a subscription offer. A direct DNS request to `scopepaid.app` failed on 2026-12-25. | That the service is currently operating or that the third-party price was accurate. |
 | General search results about scope creep and change orders | There is substantial SEO and agency content recommending written scope boundaries, estimates, and approval. | That freelancers want another standalone tool or will pay for this implementation. |
@@ -15,7 +16,7 @@ No competitor's traffic, revenue, conversion rate, or user count has been verifi
 
 ## Public anecdotes collected
 
-Six Hacker News comments were logged in `demand-log.csv` as `public_comment_secondary`:
+Eight Hacker News comments were logged in `demand-log.csv` as `public_comment_secondary`:
 
 - A [2024 comment about small freelance changes](https://news.ycombinator.com/item?id=39676653) described estimation, contracting, billing, tax, and revision overhead beyond the quoted work hours.
 - A [2026 discussion of fixed-price consulting](https://news.ycombinator.com/item?id=46500935) recommended explicit scope, schedule, and change-order processes.
@@ -23,8 +24,12 @@ Six Hacker News comments were logged in `demand-log.csv` as `public_comment_seco
 - A [contractor's 2022 anecdote](https://news.ycombinator.com/item?id=33847838) described a client requesting a payment-provider replacement, disputing extra labor, and pressuring the contractor after the original payment scope was complete.
 - A [2022 comment about small local clients](https://news.ycombinator.com/item?id=29923410) described making extra work and its invoice value visible so unbilled effort would not disappear.
 - A [2015 freelance workflow comment](https://news.ycombinator.com/item?id=8941362) described treating milestones as small projects with assessment, estimates, change orders, and client buy-off.
+- A [2014 web-development comment](https://news.ycombinator.com/item?id=8617171) described using a high hourly rate as a buffer for unrequested compatibility work and fearing that itemized charges would make the client feel nickel-and-dimed.
+- A [2026 fixed-fee contractor comment](https://news.ycombinator.com/item?id=48830015) described billing a minimum half-hour for small tweaks and building a free calculator for unbilled change-order profit drag.
 
 These are self-selected, mostly software-related public comments. They show possible workflow context and existing behavior, but not recent representative incidents, tool satisfaction, switching costs, or willingness to pay. They must not be counted as customer interviews.
+
+The observed alternatives now split into at least five groups: absorbing small extras behind a higher rate, minimum-billing increments, invoice line items, formal change-order/PO processes, and free calculators or templates. Outreach should identify which alternative a participant already uses before presenting ChangePilot. A person with a working minimum-billing rule or invoice process may not need another standalone document tool.
 
 ### Public collection rules
 

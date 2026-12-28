@@ -66,6 +66,24 @@ URL: https://alanjacksonv5.github.io/changepilot/pilot.html
 
 Follow the current Show HN guidelines and avoid asking others to vote or comment.
 
+## Thread-first response drafts
+
+Use these only as starting points in a genuinely relevant, current discussion. Change the details to match the post, disclose that you built ChangePilot whenever you link it, and omit the link when the community prohibits it or the response would not be useful.
+
+### Someone absorbs small extras or uses a minimum billing rule
+
+That threshold is interesting. Do you confirm the minimum charge and revised delivery date in writing before starting, or does it usually get resolved on the invoice afterward? I'm comparing how freelancers handle this because a separate change order can be overkill for a tiny fix, while an invoice can arrive after the client has already assumed it was included.
+
+If a written estimate would help, I built a free change-order template that covers the requested change, fee, and schedule impact: https://alanjacksonv5.github.io/changepilot/template.html?utm_source=reddit&utm_medium=community&utm_campaign=pilot_2026_12 . I also built a small browser-based generator, but the template is enough if your current process is already working.
+
+### Someone already uses formal change orders
+
+Where does the process usually slow down for you: estimating the hours, updating the timeline, getting client approval, or reconciling the approved change with the final invoice? I'm asking because I suspect the document itself is not always the bottleneck. I'd rather learn about the handoff than pitch another document tool.
+
+### Someone describes a client refusing to pay after extra work
+
+That sounds like a difficult position. Was the extra request and price discussed before the work started, and if so, was it confirmed in email, a change order, or chat? I'm asking because I'm trying to understand which written confirmation actually affects the later outcome. I don't think a generated document alone solves a dispute or replaces the contract.
+
 ## Personalized outreach email
 
 Subject: Your process for extra client requests

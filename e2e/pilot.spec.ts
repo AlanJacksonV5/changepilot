@@ -22,3 +22,14 @@ test("pilot campaign explains the offer and links to a working demo", async ({ p
   await expect(page.getByRole("heading", { name: "Northstar Coffee website" })).toBeVisible();
   expect(pageErrors).toEqual([]);
 });
+
+test("pilot application preserves campaign attribution in the issue form", async ({ page }) => {
+  await page.goto("/pilot.html?utm_source=reddit&utm_medium=community&utm_campaign=pilot_2026_12");
+
+  const applyLink = page.getByRole("link", { name: "Apply for the pilot", exact: true });
+  const href = await applyLink.getAttribute("href");
+  const url = new URL(href ?? "");
+
+  expect(url.searchParams.get("template")).toBe("pilot.yml");
+  expect(url.searchParams.get("source")).toBe("reddit / community / pilot_2026_12");
+});

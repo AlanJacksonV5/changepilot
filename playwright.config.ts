@@ -18,5 +18,9 @@ export default defineConfig({
     url: "http://127.0.0.1:4173",
     reuseExistingServer: true,
     timeout: 30_000,
+    env: {
+      VITE_PILOT_ISSUE_URL:
+        "https://github.com/AlanJacksonV5/changepilot/issues/new?template=pilot.yml",
+    },
   },
 });

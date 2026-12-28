@@ -35,6 +35,8 @@ https://alanjacksonv5.github.io/changepilot/pilot.html?utm_source=email&utm_medi
 
 Do not buy a large ad campaign before the page-to-demo and demo-to-pilot flow works. If a small ad test is later approved, use a fixed experiment budget and one segment, and do not count ad clicks as demand proof.
 
+The pilot CTA now forwards valid UTM source, medium, and campaign values into the GitHub issue's optional `source` field. Template-page CTAs preserve an inbound campaign and otherwise use the existing `template / seo` attribution. This is editable, self-reported application attribution, not a count of unique visitors or verified sessions.
+
 ## Qualitative gates
 
 These are practical decision thresholds for a small qualitative sprint, not statistically significant market estimates.
@@ -87,5 +89,10 @@ Every community has its own promotion rules. Do not use vote rings, fake testimo
 | 2026-12-25 | Production deployment for commit `fe2d98c` | GitHub Pages Actions run `51753599910` completed successfully. This verifies deployment only, not demand or payments. |
 | 2026-12-25 | Payment provider review | Lemon Squeezy is closed to new sign-ups and ends transaction processing on 2027-03-31. Stripe Managed Payments and Paddle require entity, geography, product, payout, and account review; no provider has been approved or connected for this project. See `payments.md`. |
 | 2026-12-25 | Public demand collection expansion | Retrieved full Hacker News comments through the official Algolia item API and added HN-004 through HN-006 with source URLs and limitations. These are desk-research evidence only; interviews, real pilot projects, paid orders, and revenue remain zero. |
+| 2026-12-28 | Demand and competitor update | Verified and added HN-007 and HN-008. Reviewed the Dohodnuto.com Show HN announcement; it had one author comment and no independent user feedback in the checked discussion. No usage, revenue, or willingness-to-pay conclusion was drawn. |
+| 2026-12-28 | Funnel inbox recheck | GitHub Issues API returned zero issues across all states. Verified applications, interviews, real pilot projects, and paid orders through this channel remain zero. |
+| 2026-12-28 | Distribution execution queue | Added `outreach-queue.csv` and thread-first response drafts. No post, direct message, email, submission, or ad purchase was made in this pass. |
+| 2026-12-28 | Attribution and automated verification | Added UTM propagation through template CTAs and pilot issue-source prefill. `npm test` passed 25 tests, `npm run typecheck` and `npm run build` passed, and all 8 Playwright E2E tests passed. |
+| 2026-12-28 | Repository traffic and production availability | GitHub traffic API reported zero repository views and unique visitors for the prior 14 days; this excludes Pages product traffic and is not a funnel result. Pages, pilot, and template URLs all returned HTTP 200 before this attribution release was deployed. |
 
 Update this table with the exact public URL, post URLs, real interview count, paid orders, and revenue after they are verified.

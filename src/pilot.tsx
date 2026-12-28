@@ -9,6 +9,12 @@ import {
   Timer,
 } from "lucide-react";
 import { initializeAnalytics, trackEvent } from "./lib/analytics";
+import {
+  attributionLabel,
+  readAttribution,
+  withAttribution,
+  withIssueSource,
+} from "./lib/attribution";
 import "./styles.css";
 import "./styles/pilot.css";
 
@@ -18,17 +24,22 @@ function PilotPage() {
   const checkoutUrl = import.meta.env.VITE_PRO_CHECKOUT_URL as string | undefined;
   const supportEmail = import.meta.env.VITE_SUPPORT_EMAIL as string | undefined;
   const price = (import.meta.env.VITE_PRO_PRICE as string | undefined) || "$19";
+  const attribution = readAttribution(window.location.search);
+  const eventProps = attribution.utm_source ? { source: attribution.utm_source } : undefined;
+  const issueUrlWithSource = issueUrl ? withIssueSource(issueUrl, attribution) : undefined;
+  const demoUrl = withAttribution("./", attribution);
+  const sourceLine = attributionLabel(attribution);
   const emailPilotUrl = supportEmail
     ? `mailto:${supportEmail}?subject=${encodeURIComponent("ChangePilot paid pilot")}&body=${encodeURIComponent(
-        "Hi,\n\nI would like to apply for the ChangePilot pilot.\n\nRole:\nType of projects:\nMost recent extra request:\nHow I price and approve it today:\n\nI understand that I should not include confidential client information.\n",
+        `Hi,\n\nI would like to apply for the ChangePilot pilot.\n\nRole:\nType of projects:\nMost recent extra request:\nHow I price and approve it today:\n${sourceLine ? `Source: ${sourceLine}\n` : ""}\nI understand that I should not include confidential client information.\n`,
       )}`
     : undefined;
-  const pilotUrl = issueUrl || emailPilotUrl;
+  const pilotUrl = issueUrlWithSource || emailPilotUrl;
   const primaryPilotUrl = checkoutUrl || pilotUrl;
 
   useEffect(() => {
     initializeAnalytics();
-    trackEvent("pilot_page_viewed");
+    trackEvent("pilot_page_viewed", eventProps);
   }, []);
 
   return (
@@ -41,7 +52,7 @@ function PilotPage() {
         <nav className="pilot-nav" aria-label="Main navigation">
           <a href="./template.html">Free template</a>
           <a href="#workflow">How it works</a>
-          <a className="button button-small button-secondary" href="./">
+          <a className="button button-small button-secondary" href={demoUrl}>
             Open demo <ArrowRight size={15} />
           </a>
         </nav>
@@ -61,8 +72,8 @@ function PilotPage() {
           <div className="pilot-actions">
             <a
               className="button button-primary"
-              href="./"
-              onClick={() => trackEvent("pilot_demo_clicked")}
+              href={demoUrl}
+              onClick={() => trackEvent("pilot_demo_clicked", eventProps)}
             >
               Try the interactive demo <ArrowRight size={17} />
             </a>
@@ -72,7 +83,7 @@ function PilotPage() {
                 href={primaryPilotUrl}
                 target={primaryPilotUrl.startsWith("http") ? "_blank" : undefined}
                 rel="noreferrer"
-                onClick={() => trackEvent("pilot_apply_clicked")}
+                onClick={() => trackEvent(checkoutUrl ? "pilot_checkout_clicked" : "pilot_apply_clicked", eventProps)}
               >
                 {checkoutUrl ? `Get Pro for ${price}` : "Apply for the paid pilot"}
               </a>
@@ -148,7 +159,7 @@ function PilotPage() {
                 href={pilotUrl}
                 target={pilotUrl.startsWith("http") ? "_blank" : undefined}
                 rel="noreferrer"
-                onClick={() => trackEvent("pilot_apply_clicked")}
+                onClick={() => trackEvent("pilot_apply_clicked", eventProps)}
               >
                 Apply for the pilot <ArrowRight size={17} />
               </a>
