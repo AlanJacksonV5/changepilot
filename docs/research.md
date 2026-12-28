@@ -8,6 +8,8 @@ Initial research: 2026-12-25. Updated: 2026-12-28. This is an ongoing desk-resea
 | --- | --- | --- |
 | Direct visit to [ScopeClause](https://www.scopeclause.com/) on 2026-12-25 | Its homepage targets fixed-price web and Shopify agencies in the US and UK, compares requests with the SOW, quotes clauses, and creates approval workflows. Its pricing page showed a free pilot and listed Studio at $49/month, Team at $119/month, and Agency at $199/month when visited. | That visitors pay, renew, or that these prices convert. The page may describe an early pilot or change prices. |
 | [Dohodnuto.com / Agreed Show HN](https://news.ycombinator.com/item?id=50696856), checked 2026-12-28 | The author described recording a requested change, its difference from the brief, cost, and deadline impact, then sending it for client acceptance or decline with a digital record and an email generator. The public discussion contained the author's announcement and no independent user comment when checked. | Current product traction, revenue, reliability, or user satisfaction. The linked site could not be verified in this pass because the HTTPS connection failed. |
+| [Ratisfy approval-clause generator](https://ratisfy.com/tools/approval-clause-generator), checked 2026-12-28 | The accessible free tool generated written sign-off, silent-approval, revision-round, and change-order clauses in the browser without sign-up. Its [Show HN post](https://news.ycombinator.com/item?id=50729135) had one point and zero comments when checked. | Usage, contract enforceability, legal review quality, or demand for a separate estimation tool. It does show that contract language and templates are available for free. |
+| [ChangeGate](https://changegate.us.ci/), checked 2026-12-28 | The site targeted field-service contractors with mobile approval, WhatsApp/SMS links, photo/PDF attachments, schedule impact, and a SHA-256-based approval record. Annual pricing showed Starter at `$23/month` (`$276/year`), Pro at `$47/month` (`$564/year`), and Team at `$79/month` (`$948/year`), with `$29`, `$59`, and `$99` shown as monthly alternatives. Its [Show HN post](https://news.ycombinator.com/item?id=50982212) had one point and zero comments when checked. | Actual subscribers, paid conversion, retention, or relevance to freelance designers/developers. It is an adjacent market and not evidence that ChangePilot should add the same approval or tamper-evident audit features. |
 | Search result for [ScopeSlip](https://digital-marahau.itch.io/scopeslip), not directly verified because the host connection failed | The search summary described a browser-based scope-change tool with local data, JSON backup, PDF export, and a free or voluntary-payment model. | Current availability, feature completeness, usage, revenue, or user satisfaction. |
 | Search results for ScopePaid and third-party directory copy | Directory material described another change-order product and a subscription offer. A direct DNS request to `scopepaid.app` failed on 2026-12-25. | That the service is currently operating or that the third-party price was accurate. |
 | General search results about scope creep and change orders | There is substantial SEO and agency content recommending written scope boundaries, estimates, and approval. | That freelancers want another standalone tool or will pay for this implementation. |
@@ -16,7 +18,7 @@ No competitor's traffic, revenue, conversion rate, or user count has been verifi
 
 ## Public anecdotes collected
 
-Eight Hacker News comments were logged in `demand-log.csv` as `public_comment_secondary`:
+Eight Hacker News comments and three Stack Exchange questions were logged in `demand-log.csv`. HN records use `public_comment_secondary`; SE records use `public_forum_secondary`:
 
 - A [2024 comment about small freelance changes](https://news.ycombinator.com/item?id=39676653) described estimation, contracting, billing, tax, and revision overhead beyond the quoted work hours.
 - A [2026 discussion of fixed-price consulting](https://news.ycombinator.com/item?id=46500935) recommended explicit scope, schedule, and change-order processes.
@@ -27,9 +29,17 @@ Eight Hacker News comments were logged in `demand-log.csv` as `public_comment_se
 - A [2014 web-development comment](https://news.ycombinator.com/item?id=8617171) described using a high hourly rate as a buffer for unrequested compatibility work and fearing that itemized charges would make the client feel nickel-and-dimed.
 - A [2026 fixed-fee contractor comment](https://news.ycombinator.com/item?id=48830015) described billing a minimum half-hour for small tweaks and building a free calculator for unbilled change-order profit drag.
 
-These are self-selected, mostly software-related public comments. They show possible workflow context and existing behavior, but not recent representative incidents, tool satisfaction, switching costs, or willingness to pay. They must not be counted as customer interviews.
+The Stack Exchange records add three older, specific incidents:
 
-The observed alternatives now split into at least five groups: absorbing small extras behind a higher rate, minimum-billing increments, invoice line items, formal change-order/PO processes, and free calculators or templates. Outreach should identify which alternative a participant already uses before presenting ChangePilot. A person with a working minimum-billing rule or invoice process may not need another standalone document tool.
+- A [2014 fixed-price web-app dispute](https://freelancing.stackexchange.com/questions/2576/customer-and-i-have-different-opinions-about-scope) over a new feature, unclear requirements, and the client offering half price.
+- A [2014 software project conflict](https://freelancing.stackexchange.com/questions/1354/did-i-deal-with-a-client-squeezing-extra-work-properly) in which added features, delayed milestone payment, and extra-hour billing led to a possible client exit.
+- A [2015 fixed-price design revision loop](https://freelancing.stackexchange.com/questions/3367/how-to-deal-with-client-who-makes-constant-changes-to-work) involving repeated iterations and reported unpaid weekend and evening work.
+
+These are self-selected public posts, mostly old and software-related. They show possible workflow context and existing behavior, but not recent representative incidents, tool satisfaction, switching costs, or willingness to pay. They must not be counted as customer interviews. No usernames were copied into the demand log.
+
+On 2026-12-28, additional HN Algolia searches covering the prior 30 days and queries for `"scope creep"`, `"change order" client`, `"extra work" client`, and `"out of scope" client` found no strong new first-person freelancer incident that passed manual relevance review. A Stack Exchange `scope creep` search found no stronger recent freelancing question; the added posts were retained specifically because they describe concrete incidents, not because they indicate current demand.
+
+The observed alternatives now include absorbing small extras behind a higher rate, minimum-billing increments, invoice line items, formal change-order/PO processes, free calculators or templates, free contract-clause generators, and dedicated client-approval/audit workflows. Outreach should identify which alternative a participant already uses before presenting ChangePilot. A person with a working minimum-billing rule or invoice process may not need another standalone document tool, and a free clause generator may be enough if contract language is the main gap.
 
 ### Public collection rules
 
@@ -38,6 +48,7 @@ Publicly visible does not mean unrestricted collection or consent to contact. Re
 | Source | Acceptable small-scale approach | Boundary |
 | --- | --- | --- |
 | Hacker News | Public search and item APIs, followed by manual review of the full comment and context. | Do not store usernames or contact details in the public demand log, manipulate discussions, or use comments as interview consent. |
+| Stack Exchange | Public question and answer APIs, followed by review of the full question and relevant answers. | Do not copy usernames into the demand log, contact users outside permitted channels, revive old posts with promotion, or treat an answer as validation of ChangePilot. |
 | Reddit | Official API or manually reviewed public threads where current terms permit. | No bulk scraping, mass chats, vote manipulation, or promotion that violates subreddit rules. |
 | Indie Hackers, Product Hunt, and niche forums | Manual reading of public discussions and rule-compliant participation. | Do not bypass access controls, copy member directories, or post identical promotional messages. |
 | Freelance marketplaces | Public job-post wording for problem research only where the marketplace terms allow it. | No bidder scraping, purchased contact data, or off-platform solicitation that violates marketplace rules. |

@@ -1,1 +1,2 @@
 week_starting,channel,utm_sessions,demo_clicks,feedback_issues,pilot_applications,real_project_tests,checkout_clicks,paid_orders,refunds,repeat_use,notes
+2026-12-28,all,unknown,unknown,0,0,0,0,0,0,0,"GitHub Issues API returned zero issues across all states on 2026-12-28; no privacy-friendly traffic or demo-event analytics is configured, so sessions and demo clicks are unknown rather than zero. Checkout is not connected."
