@@ -1,0 +1,12 @@
+record_id,evidence_grade,need_cluster,recent_specific,business_signal,real_test_status,reviewed_at,reviewer_note
+HN-001,C_specific_public_incident,small_change_admin_overhead,no,admin_time,not_started,2026-12-30,Specific workflow but old and not a verified recent incident; full handling time and willingness to switch remain unknown.
+HN-002,D_context_only,approval_and_disputes,no,process_risk,not_started,2026-12-30,General process advice without a personal incident measured loss or purchase behavior.
+HN-003,D_context_only,existing_workflow_alternatives,no,process_risk,not_started,2026-12-30,Shows an existing change-order workaround; no pain severity or tool-spend evidence.
+HN-004,C_specific_public_incident,approval_and_disputes,no,dispute,not_started,2026-12-30,Detailed old conflict with two weeks of rework claimed; outcome and current behavior are unverified.
+HN-005,D_context_only,invisible_extra_work,no,unpaid_work,not_started,2026-12-30,Describes an invoice-visibility practice rather than a specific recent incident; invoicing may already solve it.
+HN-006,D_context_only,approval_and_disputes,no,process_risk,not_started,2026-12-30,Process advocacy with no measured incident tool spend or purchase signal.
+HN-007,C_specific_public_incident,small_change_admin_overhead,no,unpaid_work,not_started,2026-12-30,Concrete two-to-three-hour example and relationship friction but old; rate buffering may be an adequate alternative.
+HN-008,D_vendor_or_self_promotion,small_change_admin_overhead,no,unpaid_work,not_started,2026-12-30,Author promotes a free calculator; recent date does not make it an independent incident or demand for ChangePilot.
+SE-001,C_specific_public_incident,approval_and_disputes,no,dispute,not_started,2026-12-30,Old scope disagreement tied to an unclear original SOW; a change-order generator may not address the root cause.
+SE-002,C_specific_public_incident,approval_and_disputes,no,dispute,not_started,2026-12-30,Old one-sided payment conflict after extra work; resolution and current workflow are unknown.
+SE-003,C_specific_public_incident,revision_boundaries,no,unpaid_work,not_started,2026-12-30,Old design revision-loop incident; revision limits may fit better than hourly fees and calendar delays.

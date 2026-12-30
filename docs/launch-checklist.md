@@ -1,6 +1,6 @@
 # Launch and validation checklist
 
-Status date: 2026-12-28. The MVP, pilot page, public repository, and free template are live on GitHub Pages. Automated checks pass. No real customer interview, production payment, paid order, or revenue has been verified.
+Status date: 2026-12-30. The MVP, pilot page, public repository, and free template are live on GitHub Pages. Automated checks pass. No real customer interview, production payment, paid order, or revenue has been verified.
 
 ## Current blockers
 
@@ -17,6 +17,8 @@ Status date: 2026-12-28. The MVP, pilot page, public repository, and free templa
 - [ ] Recruit participants from freelance communities, existing networks, and agency directories.
 - [ ] Complete five recent-incident interviews using `interview-guide.md`.
 - [ ] Record pseudonymized evidence in `demand-log.csv`.
+- [x] Grade all 11 existing records and run conservative HN/Stack Exchange API collection on 2026-12-30; no candidate qualified as a new recent specific incident, and no formal evidence was promoted automatically.
+- [ ] Review current qualified threads manually and promote only specific, relevant public incidents to both `demand-log.csv` and `demand-assessments.csv`.
 - [ ] Observe at least three users creating a change request without guidance.
 - [ ] Ask three relevant users to test with a sanitized real project.
 - [ ] Identify the dominant segment: designer, developer, copywriter, marketer, studio owner, or another group.
@@ -43,7 +45,7 @@ Pricing experiment: the displayed `$19` one-time founding offer is only a hypoth
 ## 3. Harden the production build
 
 - [ ] Set every production `VITE_` variable and rebuild.
-- [x] Run unit, type, E2E, production build, and dependency audit checks on 2026-12-28: 28 unit tests and 22 Playwright E2E tests passed, typecheck/build passed, and the official npm registry audit found zero vulnerabilities.
+- [x] Run unit, type, E2E, production build, demand-ledger, and dependency audit checks on 2026-12-30: 34 unit tests across 8 files and 22 Playwright E2E tests passed; typecheck, production build, and demand-report validation passed, and the official npm registry audit found zero vulnerabilities.
 - [ ] Open the production URL in Chrome, Edge, Firefox, and Safari or BrowserStack.
 - [x] Check the app, pilot, and template at 390, 768, 1280, and 1440 px in Chromium for page-level horizontal overflow; all automated checks passed on 2026-12-28.
 - [ ] Complete manual visual and interaction review at those widths, including long client names and multipage documents.

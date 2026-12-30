@@ -45,6 +45,17 @@ The end-to-end tests use local Chrome through Playwright. Install the browser de
 npx playwright install chrome
 ```
 
+## Demand research
+
+The demand-to-profit process, evidence gates, launch cadence, and decision rules are documented in [business-flow.md](docs/business-flow.md). Review the current interpretation in [opportunity-review-2026-12-30.md](docs/opportunity-review-2026-12-30.md).
+
+```powershell
+npm run demand:collect -- --since-days=365 --limit=10
+npm run demand:report
+```
+
+The collector uses HN Algolia and Stack Exchange public APIs and writes unreviewed candidates to ignored files under `artifacts/`. It never posts, contacts authors, or collects profile identities. A human must review and promote a candidate into both `docs/demand-log.csv` and `docs/demand-assessments.csv`. The report distinguishes public anecdotes, interviews, real-project tests, and paid orders.
+
 ## Environment variables
 
 Copy `.env.example` to `.env.local` for local configuration. Only `VITE_` variables are exposed to the browser; never put secret API keys in this file or in frontend code.

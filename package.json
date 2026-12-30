@@ -9,6 +9,8 @@
     "preview": "vite preview --host 0.0.0.0",
     "typecheck": "tsc -b --pretty false",
     "test": "vitest run",
+    "demand:report": "node scripts/demand-report.mjs",
+    "demand:collect": "node scripts/collect-demand.mjs",
     "seo:indexnow": "node scripts/submit-indexnow.mjs",
     "test:watch": "vitest",
     "test:e2e": "playwright test"
@@ -24,6 +26,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "csv-parse": "^7.0.3",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
